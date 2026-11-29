@@ -1,0 +1,1 @@
+# Entrix-Kirana-App
