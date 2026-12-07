@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#0A1F44">
+<title>ENTRIX Kirana — Billing, Stock &amp; Khata</title>
+<style>
+:root{--navy:#0A1F44;--amber:#F2A900;--bg:#f4f5f8;--line:#e2e5ec;--txt:#1b2333;--mut:#6b7385;--red:#c62828;--grn:#1b7f3b}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);font-size:14px;padding-bottom:66px}
+header{background:var(--navy);color:#fff;padding:10px 12px;display:flex;align-items:center;gap:8px;position:sticky;top:0;z-index:5}
+header h1{font-size:16px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header h1 span{color:var(--amber)}
+header .dt{font-size:12px;opacity:.8}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;z-index:5}
+nav button{flex:1;border:0;background:none;padding:6px 0 8px;font-size:11px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer}
+nav button b{font-size:18px;font-weight:400;line-height:22px}
+body.out nav,body.out #cs,body.out header{display:none}
+body.out main{max-width:none;padding:0}
+header img{height:28px;margin-right:4px;filter:drop-shadow(0 1px 3px rgba(0,0,0,.4))}
+.hero{background:linear-gradient(180deg,#0A1F44 0%,#12306a 70%,#163a78 100%);color:#fff;padding:22px 16px 84px;text-align:center}
+.hero .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;justify-items:center}
+@media(min-width:760px){.hero h1{font-size:34px}.hero p{font-size:15px}}
+.hero .hlogo{width:min(42vw,170px);height:auto;display:block;margin:0 auto 12px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.4))}
+.hero h1{font-size:26px;font-weight:700;line-height:1.15;margin:0 0 6px;letter-spacing:-.2px}.hero h1 span{color:var(--amber)}
+.hero p{color:#c9d3e8;font-size:13.5px;margin:0 auto;max-width:28em;line-height:1.5}
+.hero svg{width:100%;max-width:270px;height:auto;display:block;margin:4px auto 0}
+.lcard{max-width:420px;margin:-64px 14px 16px;position:relative;z-index:2;box-shadow:0 12px 30px rgba(10,31,68,.2);padding:16px;border-radius:14px}
+.lcard .btn{font-size:13.5px}.lcard input{font-size:15px}
+@media(min-width:460px){.lcard{margin:-64px auto 16px}}
+.lcard a.btn{text-decoration:none;text-align:center}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:900px;margin:0 auto 8px;padding:0 10px}
+@media(min-width:760px){.feat{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.feat div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px}
+.feat i{font-style:normal;font-size:20px}.feat b{display:block;color:var(--navy);margin:4px 0 2px;font-size:13.5px}.feat .mut{font-size:12px}
+.wfoot{text-align:center;color:var(--mut);font-size:12px;padding:12px 10px 28px}.wfoot img{height:30px;display:block;margin:0 auto 6px}
+nav button.on{color:var(--navy);font-weight:700;box-shadow:inset 0 3px 0 var(--amber)}
+main{max-width:900px;margin:0 auto;padding:10px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:10px}
+h2{font-size:15px;margin:0 0 8px;color:var(--navy)}
+.row{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;margin-bottom:8px}
+.row>*{flex:1;min-width:0}
+input,select,textarea{width:100%;padding:8px;border:1px solid #c9ceda;border-radius:6px;font-size:14px;background:#fff;color:var(--txt);font-family:inherit}
+input:focus,select:focus{outline:2px solid var(--amber);border-color:var(--amber)}
+label{font-size:12px;color:var(--mut);display:block;margin-bottom:2px}
+.btn{border:0;border-radius:6px;padding:9px 12px;font-size:14px;font-weight:600;background:var(--navy);color:#fff;cursor:pointer;flex:none}
+.btn.am{background:var(--amber);color:var(--navy)}
+.btn.lt{background:#e8ebf2;color:var(--navy)}
+.btn.rd{background:var(--red)}
+.btn.gn{background:var(--grn)}
+.btn.sm{padding:5px 9px;font-size:12px}
+.row>.btn{flex:1}
+table{width:100%;border-collapse:collapse}
+th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:11px;color:var(--mut);font-weight:600;text-transform:uppercase}
+td.n,th.n{text-align:right;white-space:nowrap}
+td input{padding:5px;font-size:13px}
+tr.tap{cursor:pointer}
+tr.tap:active{background:#fff6dc}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
+@media(min-width:600px){.kpis{grid-template-columns:repeat(4,1fr)}}
+.kpi{background:#fff;border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:8px;padding:8px 10px}
+.kpi small{color:var(--mut);font-size:11px;display:block}
+.kpi b{font-size:17px;color:var(--navy)}
+.low{color:var(--red);font-weight:600}
+.mut{color:var(--mut);font-size:12px}
+.pill{display:inline-block;padding:1px 7px;border-radius:10px;font-size:11px;background:#eef0f5;white-space:nowrap}
+.pill.r{background:#fde8e8;color:var(--red)}.pill.g{background:#e3f4e8;color:var(--grn)}
+.res{max-height:240px;overflow:auto;border:1px solid var(--line);border-radius:6px;margin-top:4px}
+.res div{padding:9px 8px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;cursor:pointer}
+.res div:active{background:#fff6dc}
+.tot{display:flex;justify-content:space-between;font-size:17px;font-weight:700;padding:8px 0;color:var(--navy)}
+#ov{position:fixed;inset:0;background:rgba(10,31,68,.55);display:none;align-items:flex-end;justify-content:center;z-index:20}
+#ov.on{display:flex}
+#ovb{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:12px 12px 0 0;padding:14px}
+@media(min-width:600px){#ov{align-items:center}#ovb{border-radius:12px}}
+#toast{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:8px 14px;border-radius:20px;font-size:13px;display:none;z-index:30;max-width:90%}
+.bill{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;max-width:300px;margin:0 auto;color:#000}
+.bill td,.bill th{padding:2px 0;border:0;font-size:12px}
+.bill hr{border:0;border-top:1px dashed #555;margin:4px 0}
+.c{text-align:center}
+#printArea{display:none}
+@media print{body{padding:0}body>*:not(#printArea){display:none!important}#printArea{display:block}}
+</style>
+</head>
+<body>
+<header><img id="hlogo" alt="ENTRIX"><h1 id="shopName">Kirana</h1><span class="dt" id="cs" onclick="if(AUTH)syncNow(true)"></span><span class="dt" id="hdrDate"></span></header>
+<main id="main"></main>
+<nav>
+ <button data-t="home" onclick="go('home')"><b>🏠</b>Home</button>
+ <button data-t="sell" onclick="go('sell')"><b>🧾</b>Sell</button>
+ <button data-t="buy" onclick="go('buy')"><b>📦</b>Purchase</button>
+ <button data-t="stock" onclick="go('stock')"><b>📋</b>Stock</button>
+ <button data-t="khata" onclick="go('khata')"><b>📒</b>Khata</button>
+ <button data-t="rep" onclick="go('rep')"><b>📊</b>Reports</button>
+ <button data-t="set" onclick="go('set')"><b>⚙️</b>More</button>
+</nav>
+<div id="ov" onclick="if(event.target===this)closeOv()"><div id="ovb"></div></div>
+<div id="toast"></div>
+<div id="printArea"></div>
+
+<script>
+/* ===== Storage & helpers ===== */
+const APP_VERSION='1.7.2';
+const LOGO='data:image/webp;base64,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';
+const LOGOIMG=new Image();LOGOIMG.src=LOGO;
+let KEY='kirana_shop_v1';
+const UNITS=['pcs','kg','g','ltr','ml','pkt','box','dozen','bag','bottle'];
+let S;
+function blank(){return{settings:{shop:'My Kirana Store',addr:'',phone:'',gst:'',pin:'1234',billNo:1,u:0},items:[],parties:[],sales:[],purchases:[],payments:[],del:{}}}
+function load(){
+ try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+ if(!S)S=blank();
+ load2();migrate();
+}
+function load2(){const b=blank();for(const k in b)if(S[k]===undefined)S[k]=b[k];for(const k in b.settings)if(S.settings[k]===undefined)S.settings[k]=b.settings[k]}
+/* Stock is never stored directly: stock = opening + purchases − sales. Safe for many phones. */
+function migrate(){
+ S.items.forEach(i=>{if(i.open===undefined){let q=+i.stock||0;
+  S.purchases.forEach(p=>p.lines.forEach(l=>{if(l.itemId===i.id)q-=l.qty}));
+  S.sales.forEach(s=>s.lines.forEach(l=>{if(l.itemId===i.id)q+=l.qty}));i.open=r2(q)}});
+ sortAll();recalc();
+}
+function recalc(){
+ const m={};S.items.forEach(i=>m[i.id]=+i.open||0);
+ S.purchases.forEach(p=>p.lines.forEach(l=>{if(l.itemId in m)m[l.itemId]+=l.qty}));
+ S.sales.forEach(s=>s.lines.forEach(l=>{if(l.itemId in m)m[l.itemId]-=l.qty}));
+ S.items.forEach(i=>i.stock=r2(m[i.id]));
+}
+const cmp=(a,b)=>a<b?-1:a>b?1:0;
+function sortAll(){
+ const byD=(a,b)=>cmp(a.date,b.date)||cmp(a.id,b.id);
+ S.sales.sort((a,b)=>cmp(a.date,b.date)||(a.no||0)-(b.no||0)||cmp(a.id,b.id));
+ S.purchases.sort(byD);S.payments.sort(byD);
+ S.items.sort((a,b)=>cmp(a.id,b.id));S.parties.sort((a,b)=>cmp(a.id,b.id));
+}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Could not save — phone storage full?')}}
+function save(){recalc();persist();schedulePush()}
+let CTR='';try{CTR=localStorage.getItem('kirana_counter')||''}catch(e){}
+const bn=s=>(s.ctr?s.ctr+'-':'')+s.no;
+const touch=o=>{o.u=Date.now();return o};
+const kill=id=>{S.del[id]=Date.now()};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const today=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)};
+const r2=n=>Math.round((+n||0)*100)/100;
+const inr=n=>'₹'+r2(n).toLocaleString('en-IN',{maximumFractionDigits:2});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const M=()=>$('main');
+const item=id=>S.items.find(i=>i.id===id);
+const party=id=>S.parties.find(p=>p.id===id);
+const fd=d=>d?d.split('-').reverse().join('-'):'';
+const sum=(a,k)=>a.reduce((x,o)=>x+(+o[k]||0),0);
+const saleProfit=s=>s.lines.reduce((a,l)=>a+(l.rate-(l.cost||0))*l.qty,0)-(s.disc||0);
+function bal(pid){
+ const p=party(pid);if(!p)return 0;let b=+p.open||0;
+ (p.type==='C'?S.sales:S.purchases).forEach(x=>{if(x.partyId===pid)b+=x.total-x.paid});
+ S.payments.forEach(x=>{if(x.partyId===pid)b-=x.amount});
+ return r2(b);
+}
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',2200)}
+function openOv(h){$('ovb').innerHTML=h;$('ov').classList.add('on')}
+function closeOv(){$('ov').classList.remove('on');$('ovb').innerHTML=''}
+function ask(msg,ok,btn){
+ openOv(`<h2>Please confirm</h2><p>${msg}</p><div class="row"><button class="btn lt" onclick="closeOv()">Cancel</button><button class="btn rd" id="askOk">${btn||'Yes'}</button></div>`);
+ $('askOk').onclick=()=>{closeOv();ok()};
+}
+let unlockUntil=0;
+function withPin(fn){
+ if(Date.now()<unlockUntil)return fn();
+ openOv(`<h2>Admin PIN</h2><input id="pinIn" type="password" inputmode="numeric" placeholder="Enter PIN"><p class="mut">Stays unlocked for 5 minutes.</p><div class="row"><button class="btn lt" onclick="closeOv()">Cancel</button><button class="btn" id="pinOk">Unlock</button></div>`);
+ const ok=()=>{if($('pinIn').value===S.settings.pin){unlockUntil=Date.now()+300000;closeOv();fn()}else toast('Wrong PIN')};
+ $('pinOk').onclick=ok;$('pinIn').onkeydown=e=>{if(e.key==='Enter')ok()};
+ setTimeout(()=>$('pinIn')&&$('pinIn').focus(),60);
+}
+function download(name,text,type){
+ const a=document.createElement('a');a.href=URL.createObjectURL(text instanceof Blob?text:new Blob([text],{type:type||'text/plain'}));
+ a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
+}
+function csv(rows,name){download(name,'﻿'+rows.map(r=>r.map(c=>'"'+String(c??'').replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv')}
+const kpi=(l,v,s)=>`<div class="kpi"><small>${l}</small><b>${v}</b>${s?`<small>${s}</small>`:''}</div>`;
+const opt=(v,t,sel)=>`<option value="${esc(v)}"${v===sel?' selected':''}>${esc(t)}</option>`;
+function waLink(phone,text){const p=String(phone||'').replace(/\D/g,'').slice(-10);return 'https://wa.me/'+(p.length===10?'91'+p:'')+'?text='+encodeURIComponent(text)}
+
+/* ===== Navigation ===== */
+let tab='home';
+const TABS={home:renderHome,sell:renderSell,buy:renderBuy,stock:renderStock,khata:renderKhata,rep:renderReports,set:renderSettings};
+function go(t){tab=t;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));TABS[t]();window.scrollTo(0,0)}
+function header(){$('shopName').innerHTML=AUTH&&S?esc(S.settings.shop):'ENTRIX <span>Kirana</span>';$('hdrDate').textContent=fd(today())}
+
+/* ===== Home ===== */
+function renderHome(){
+ const t=today(),ts=S.sales.filter(s=>s.date===t);
+ const low=S.items.filter(isLow).sort((a,b)=>a.stock-b.stock);
+ const stockVal=S.items.reduce((a,i)=>a+Math.max(0,i.stock)*(i.buy||0),0);
+ const recv=S.parties.filter(p=>p.type==='C').reduce((a,p)=>a+Math.max(0,bal(p.id)),0);
+ const due=S.parties.filter(p=>p.type==='S').reduce((a,p)=>a+Math.max(0,bal(p.id)),0);
+ const coll=sum(ts,'paid')+sum(S.payments.filter(x=>x.date===t&&party(x.partyId)?.type==='C'),'amount');
+ const recent=S.sales.slice(-8).reverse(),ex=expiring();
+ M().innerHTML=`${licBanner()}
+ ${!S.items.length?`<div class="card"><h2>Welcome 👋</h2><p>Start fast: load the ready list of common kirana items with categories, then set rates at your first <b>Purchase</b>. You can also add your own items.</p><div class="row"><button class="btn am" onclick="importMenu()">⚡ Load ${starterRows().length} common items</button><button class="btn" onclick="go('stock')">Add my own</button></div></div>`:''}
+ <div class="kpis">
+  ${kpi("Today's sale",inr(sum(ts,'total')),ts.length+' bills')}
+  ${kpi("Today's profit",inr(ts.reduce((a,s)=>a+saleProfit(s),0)))}
+  ${kpi('Collected today',inr(coll),'cash + UPI + udhaar recd')}
+  ${kpi("Today's purchase",inr(sum(S.purchases.filter(p=>p.date===t),'total')))}
+  ${kpi('Stock value',inr(stockVal),S.items.length+' items (at buy rate)')}
+  ${kpi('Udhaar to receive',inr(recv))}
+  ${kpi('Supplier dues',inr(due))}
+  ${kpi('Low stock',low.length,'items')}
+  ${kpi('Expiring ≤ '+EXP_DAYS+' days',new Set(ex.map(e=>e.it.id)).size,ex.some(e=>e.d<0)?'some already expired':'items')}
+ </div>
+ <div class="row"><button class="btn am" onclick="go('sell')">+ New Sale</button><button class="btn" onclick="go('buy')">+ New Purchase</button></div>
+ ${ex.length?`<div class="card" style="border-color:#f3c46b;background:#fffaf0"><h2>⏰ Expiry alert — next ${EXP_DAYS} days</h2><table><tr><th>Item</th><th class="n">Qty</th><th class="n">Expiry</th></tr>
+  ${ex.slice(0,15).map(e=>`<tr class="tap" onclick="itemForm('${e.it.id}')"><td>${esc(e.it.name)}<br><span class="${e.d<=7?'low':'mut'}">${expTxt(e.d)}</span></td><td class="n">${r2(e.qty)} ${esc(e.it.unit)}</td><td class="n ${e.d<0?'low':''}">${fd(e.exp)}</td></tr>`).join('')}</table>
+  ${ex.length>15?`<button class="btn lt sm" style="margin-top:8px" onclick="stLow=false;stF='3';go('stock')">View all ${ex.length}</button>`:''}</div>`:''}
+ ${low.length?`<div class="card"><h2>⚠️ Low stock — reorder</h2><table><tr><th>Item</th><th class="n">Stock</th><th class="n">Min</th></tr>
+  ${low.slice(0,15).map(i=>`<tr class="tap" onclick="itemForm('${i.id}')"><td>${esc(i.name)}</td><td class="n low">${r2(i.stock)} ${esc(i.unit)}</td><td class="n mut">${r2(i.min)}</td></tr>`).join('')}</table>
+  ${low.length>15?`<button class="btn lt sm" style="margin-top:8px" onclick="stLow=true;stF='1';go('stock')">View all ${low.length}</button>`:''}</div>`:''}
+ ${recent.length?`<div class="card"><h2>Recent bills</h2><table>${recent.map(billRow).join('')}</table></div>`:''}`;
+}
+function billRow(s){
+ const p=party(s.partyId),due=r2(s.total-s.paid);
+ return `<tr class="tap" onclick="showBill('${s.id}')"><td>#${bn(s)} <span class="mut">${fd(s.date)} ${s.time||''}</span><br>${esc(p?p.name:'Walk-in')}</td><td class="n">${inr(s.total)}<br>${due>0?`<span class="pill r">Udhaar ${inr(due)}</span>`:`<span class="pill g">${esc(s.mode)}</span>`}</td></tr>`;
+}
+
+/* ===== Item search (shared) ===== */
+let newName='';
+function srch(inp,out,fn,catId){
+ const q=$(inp).value.trim().toLowerCase(),cat=catId&&$(catId)?$(catId).value:'',o=$(out);newName=$(inp).value.trim();
+ if(!q&&!cat){o.innerHTML='';return}
+ const r=S.items.filter(i=>(!cat||(i.cat||'Other')===cat)&&(!q||(i.name+' '+(i.cat||'')).toLowerCase().includes(q))).sort((a,b)=>a.name.localeCompare(b.name)).slice(0,q?40:300);
+ o.innerHTML='<div class="res">'+(cat&&!q?`<div class="mut" style="cursor:default">${r.length} items in ${esc(cat)} — tap to add</div>`:'')+r.map(i=>`<div onclick="${fn}('${i.id}')"><span>${esc(i.name)} <span class="mut">/${esc(i.unit)}</span></span><span class="${isLow(i)?'low':'mut'}">Stk ${r2(i.stock)} · ${inr(fn==='addS'?i.sell:i.buy)}</span></div>`).join('')
+  +(q?`<div onclick="itemForm(null,'${fn}')" style="color:var(--navy);font-weight:600">+ Add new item “${esc(newName)}”</div>`:'')+'</div>';
+}
+function setL(kind,i,k,v){
+ const arr=kind==='s'?cartS:cartP;arr[i][k]=+v||0;
+ const el=$(kind+'a'+i);if(el)el.textContent=inr(arr[i].qty*arr[i].rate);
+ kind==='s'?updTotS():updTotP();
+}
+
+/* ===== Sell ===== */
+let cartS=[],sDisc=0,sMode='Cash',sParty='',sCat='';
+function renderSell(){
+ M().innerHTML=`<div class="card"><h2>🧾 New bill</h2>
+ <div class="row" style="margin-bottom:0"><div style="flex:3"><input id="sq" placeholder="🔍 Type item name…" oninput="srch('sq','sr','addS','scat')" autocomplete="off"></div>
+ <div style="flex:2"><select id="scat" onchange="sCat=this.value;srch('sq','sr','addS','scat')">${catOpts(sCat,'All categories')}</select></div></div><div id="sr"></div></div>
+ <div class="card" id="sc"></div>`;
+ drawCartS();if(sCat)srch('sq','sr','addS','scat');
+}
+function addS(id){
+ const it=item(id);if(!it)return;
+ const l=cartS.find(x=>x.itemId===id);
+ if(l)l.qty=r2(l.qty+1);else cartS.push({itemId:id,name:it.name,unit:it.unit,qty:1,rate:+it.sell||0,cost:+it.buy||0});
+ const nb=batches(it)[0];
+ if(nb&&dLeft(nb.exp)<0)setTimeout(()=>toast('⚠ Some '+it.name+' stock expired on '+fd(nb.exp)),1300);
+ else if(!(+it.sell>0))setTimeout(()=>toast('Rate not set for '+it.name+' — type the rate in the bill'),1300);
+ $('sq').value='';srch('sq','sr','addS','scat');drawCartS();toast('Added '+it.name);
+}
+function drawCartS(){
+ const cust=S.parties.filter(p=>p.type==='C').sort((a,b)=>a.name.localeCompare(b.name));
+ if(!cartS.length){$('sc').innerHTML='<p class="mut">Search above and tap an item to add it to the bill.</p>';return}
+ $('sc').innerHTML=`<table><tr><th>Item</th><th class="n">Qty</th><th class="n">Rate</th><th class="n">Amt</th><th></th></tr>
+ ${cartS.map((l,i)=>{const it=item(l.itemId);const short=it&&it.stock<l.qty;
+  return `<tr><td>${esc(l.name)}<br><span class="mut ${short?'low':''}">${short?'Stock only '+r2(it.stock):'per '+esc(l.unit)}</span></td>
+  <td style="width:68px"><input type="number" inputmode="decimal" step="any" value="${l.qty}" oninput="setL('s',${i},'qty',this.value)"></td>
+  <td style="width:76px"><input type="number" inputmode="decimal" step="any" value="${l.rate||''}" placeholder="Rate" ${l.rate?'':'style="border-color:var(--red)"'} oninput="setL('s',${i},'rate',this.value)"></td>
+  <td class="n" id="sa${i}">${inr(l.qty*l.rate)}</td>
+  <td><button class="btn lt sm" onclick="cartS.splice(${i},1);drawCartS()">✕</button></td></tr>`}).join('')}</table>
+ <div class="row" style="margin-top:10px">
+  <div><label>Discount ₹</label><input type="number" inputmode="decimal" value="${sDisc||''}" oninput="sDisc=+this.value||0;updTotS()"></div>
+  <div><label>Payment</label><select onchange="sMode=this.value;updTotS()">${['Cash','UPI','Udhaar','Part'].map(m=>opt(m,m==='Part'?'Part paid':m,sMode)).join('')}</select></div>
+ </div>
+ <div class="row">
+  <div><label>Customer</label><select onchange="sParty=this.value">${opt('','Walk-in customer',sParty)}${cust.map(p=>opt(p.id,p.name+(p.phone?' · '+p.phone:''),sParty)).join('')}</select></div>
+  <button class="btn lt" style="flex:none" onclick="partyForm('C',null,true)">+ New</button>
+ </div>
+ <div class="row" id="spRow"><div><label>Amount received now ₹</label><input id="spd" type="number" inputmode="decimal"></div></div>
+ <div class="tot"><span>Total</span><span id="stot"></span></div>
+ <div class="row"><button class="btn lt" onclick="ask('Clear this bill?',()=>{cartS=[];sDisc=0;drawCartS()})">Clear</button><button class="btn gn" onclick="saveSale()">✔ Save bill</button></div>`;
+ updTotS();
+}
+function updTotS(){
+ const sub=cartS.reduce((a,l)=>a+l.qty*l.rate,0);
+ if($('stot'))$('stot').textContent=inr(Math.max(0,sub-sDisc));
+ if($('spRow'))$('spRow').style.display=sMode==='Part'?'flex':'none';
+}
+function saveSale(){
+ if(!canWrite())return;
+ const lines=cartS.filter(l=>l.qty>0);
+ if(!lines.length)return toast('Bill is empty');
+ const nr=lines.find(l=>!(l.rate>0));if(nr)return toast('Enter rate for '+nr.name);
+ const sub=r2(lines.reduce((a,l)=>a+l.qty*l.rate,0)),total=r2(Math.max(0,sub-sDisc));
+ if((sMode==='Udhaar'||sMode==='Part')&&!sParty)return toast('Select a customer for udhaar');
+ let paid=sMode==='Udhaar'?0:sMode==='Part'?r2($('spd').value):total;
+ paid=Math.min(Math.max(0,paid),total);
+ const now=new Date();
+ const ctr=CTR,mx=S.sales.reduce((a,x)=>(x.ctr||'')===ctr?Math.max(a,x.no||0):a,0);
+ const no=ctr?mx+1:Math.max(+S.settings.billNo||1,mx+1);if(!ctr)S.settings.billNo=no+1;
+ const s={id:uid(),u:Date.now(),no,ctr,date:today(),time:now.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}),partyId:sParty,
+  lines:lines.map(l=>({itemId:l.itemId,name:l.name,unit:l.unit,qty:r2(l.qty),rate:r2(l.rate),cost:r2(l.cost)})),sub,disc:r2(sDisc),total,paid,mode:sMode};
+ S.sales.push(s);save();
+ cartS=[];sDisc=0;sMode='Cash';sParty='';
+ renderSell();showBill(s.id);toast('Bill #'+bn(s)+' saved');
+}
+function billHTML(s){
+ const st=S.settings,p=party(s.partyId),due=r2(s.total-s.paid);
+ return `<div class="bill"><div class="c"><b style="font-size:14px">${esc(st.shop)}</b>${st.addr?'<br>'+esc(st.addr):''}${st.phone?'<br>Ph: '+esc(st.phone):''}${st.gst?'<br>GSTIN: '+esc(st.gst):''}</div><hr>
+ Bill #${bn(s)} &nbsp; ${fd(s.date)} ${s.time||''}${p?'<br>Customer: '+esc(p.name):''}<hr>
+ <table><tr><th>Item</th><th class="n">Qty</th><th class="n">Rate</th><th class="n">Amt</th></tr>
+ ${s.lines.map(l=>`<tr><td>${esc(l.name)}</td><td class="n">${r2(l.qty)}</td><td class="n">${r2(l.rate)}</td><td class="n">${r2(l.qty*l.rate)}</td></tr>`).join('')}</table><hr>
+ <table><tr><td>Subtotal</td><td class="n">${inr(s.sub)}</td></tr>${s.disc?`<tr><td>Discount</td><td class="n">-${inr(s.disc)}</td></tr>`:''}
+ <tr><td><b>TOTAL</b></td><td class="n"><b>${inr(s.total)}</b></td></tr><tr><td>Paid (${esc(s.mode)})</td><td class="n">${inr(s.paid)}</td></tr>
+ ${due>0?`<tr><td>Balance (udhaar)</td><td class="n">${inr(due)}</td></tr>`:''}</table><hr><div class="c">Thank you! Visit again 🙏</div><div class="c" style="font-size:10px;margin-top:6px"><img src="${LOGO}" alt="ENTRIX" style="height:16px;vertical-align:middle"> Bill by ENTRIX Kirana app · 95525 52667</div></div>`;
+}
+function billText(s){
+ const st=S.settings,due=r2(s.total-s.paid);
+ return `*${st.shop}*\nBill #${bn(s)}  ${fd(s.date)}\n------------------\n`+s.lines.map(l=>`${l.name} ${r2(l.qty)} x ${r2(l.rate)} = ${r2(l.qty*l.rate)}`).join('\n')
+  +`\n------------------\n${s.disc?'Discount: -'+r2(s.disc)+'\n':''}*Total: ₹${r2(s.total)}*\nPaid: ₹${r2(s.paid)} (${s.mode})${due>0?'\nBalance: ₹'+due:''}\nThank you! 🙏\n_Bill by ENTRIX Kirana app_`;
+}
+function showBill(id){
+ const s=S.sales.find(x=>x.id===id);if(!s)return;const p=party(s.partyId);
+ openOv(`${billHTML(s)}<div class="row" style="margin-top:12px">
+ <button class="btn lt" onclick="printBill('${id}')">🖨 Print</button>
+ <a class="btn gn" style="text-align:center;text-decoration:none" target="_blank" href="${waLink(p&&p.phone,billText(s))}">WhatsApp</a></div>
+ <div class="row"><button class="btn rd" onclick="delSale('${id}')">Delete bill</button><button class="btn" onclick="closeOv()">Close</button></div>`);
+}
+function printBill(id){const s=S.sales.find(x=>x.id===id);$('printArea').innerHTML=billHTML(s);window.print()}
+function delSale(id){if(!canWrite())return;withPin(()=>ask('Delete this bill? Stock will be added back.',()=>{
+ kill(id);S.sales=S.sales.filter(x=>x.id!==id);save();toast('Bill deleted');go(tab);
+},'Delete'))}
+
+/* ===== Purchase ===== */
+let cartP=[],pParty='',pDate='',pInv='',pMode='Cash',pCat='';
+function renderBuy(){
+ if(!pDate)pDate=today();
+ M().innerHTML=`<div class="card"><h2>📦 New purchase (stock in)</h2>
+ <div class="row" style="margin-bottom:0"><div style="flex:3"><input id="pq" placeholder="🔍 Type item name…" oninput="srch('pq','pr','addP','pcat')" autocomplete="off"></div>
+ <div style="flex:2"><select id="pcat" onchange="pCat=this.value;srch('pq','pr','addP','pcat')">${catOpts(pCat,'All categories')}</select></div></div><div id="pr"></div></div>
+ <div class="card" id="pc"></div>`;
+ drawCartP();if(pCat)srch('pq','pr','addP','pcat');
+}
+function addP(id){
+ const it=item(id);if(!it)return;
+ const l=cartP.find(x=>x.itemId===id);
+ if(l)l.qty=r2(l.qty+1);else cartP.push({itemId:id,name:it.name,unit:it.unit,qty:1,rate:+it.buy||0,sell:+it.sell||0});
+ $('pq').value='';srch('pq','pr','addP','pcat');drawCartP();toast('Added '+it.name);
+}
+function drawCartP(){
+ const sup=S.parties.filter(p=>p.type==='S').sort((a,b)=>a.name.localeCompare(b.name));
+ if(!cartP.length){$('pc').innerHTML='<p class="mut">Search above and tap an item. Tap “+ Add new item” if it is not in the list yet.</p>';return}
+ $('pc').innerHTML=`<table><tr><th>Item</th><th class="n">Qty</th><th class="n">Buy ₹</th><th class="n">Sell ₹</th><th class="n">Amt</th><th></th></tr>
+ ${cartP.map((l,i)=>`<tr><td>${esc(l.name)}<br><span class="mut">per ${esc(l.unit)}</span>
+  <label style="display:flex;align-items:center;gap:4px;margin:4px 0 0;font-size:11px">Exp <input type="date" value="${l.exp||''}" onchange="cartP[${i}].exp=this.value" style="padding:3px 4px;font-size:12px"></label></td>
+  <td style="width:62px"><input type="number" inputmode="decimal" step="any" value="${l.qty}" oninput="setL('p',${i},'qty',this.value)"></td>
+  <td style="width:68px"><input type="number" inputmode="decimal" step="any" value="${l.rate}" oninput="setL('p',${i},'rate',this.value)"></td>
+  <td style="width:68px"><input type="number" inputmode="decimal" step="any" value="${l.sell}" oninput="cartP[${i}].sell=+this.value||0"></td>
+  <td class="n" id="pa${i}">${inr(l.qty*l.rate)}</td>
+  <td><button class="btn lt sm" onclick="cartP.splice(${i},1);drawCartP()">✕</button></td></tr>`).join('')}</table>
+ <div class="row" style="margin-top:10px">
+  <div><label>Supplier</label><select onchange="pParty=this.value">${opt('','— Select supplier —',pParty)}${sup.map(p=>opt(p.id,p.name,pParty)).join('')}</select></div>
+  <button class="btn lt" style="flex:none" onclick="partyForm('S',null,true)">+ New</button>
+ </div>
+ <div class="row">
+  <div><label>Date</label><input type="date" value="${pDate}" onchange="pDate=this.value"></div>
+  <div><label>Supplier bill no.</label><input value="${esc(pInv)}" oninput="pInv=this.value"></div>
+ </div>
+ <div class="row">
+  <div><label>Payment</label><select onchange="pMode=this.value;updTotP()">${['Cash','UPI','Credit','Part'].map(m=>opt(m,m==='Credit'?'Credit (pay later)':m==='Part'?'Part paid':m,pMode)).join('')}</select></div>
+  <div id="ppRow"><label>Paid now ₹</label><input id="ppd" type="number" inputmode="decimal"></div>
+ </div>
+ <div class="tot"><span>Purchase total</span><span id="ptot"></span></div>
+ <div class="row"><button class="btn lt" onclick="ask('Clear this purchase?',()=>{cartP=[];drawCartP()})">Clear</button><button class="btn gn" onclick="savePurchase()">✔ Save purchase</button></div>`;
+ updTotP();
+}
+function updTotP(){
+ if($('ptot'))$('ptot').textContent=inr(cartP.reduce((a,l)=>a+l.qty*l.rate,0));
+ if($('ppRow'))$('ppRow').style.visibility=pMode==='Part'?'visible':'hidden';
+}
+function savePurchase(){
+ if(!canWrite())return;
+ const lines=cartP.filter(l=>l.qty>0);
+ if(!lines.length)return toast('No items added');
+ if((pMode==='Credit'||pMode==='Part')&&!pParty)return toast('Select a supplier for credit');
+ const total=r2(lines.reduce((a,l)=>a+l.qty*l.rate,0));
+ let paid=pMode==='Credit'?0:pMode==='Part'?r2($('ppd').value):total;paid=Math.min(Math.max(0,paid),total);
+ const p={id:uid(),u:Date.now(),date:pDate||today(),inv:pInv,partyId:pParty,lines:lines.map(l=>({itemId:l.itemId,name:l.name,unit:l.unit,qty:r2(l.qty),rate:r2(l.rate),exp:l.exp||''})),total,paid,mode:pMode};
+ lines.forEach(l=>{const it=item(l.itemId);if(it){const b=l.rate>0?r2(l.rate):it.buy,s=l.sell>0?r2(l.sell):it.sell;if(b!==it.buy||s!==it.sell){it.buy=b;it.sell=s;touch(it)}}});
+ S.purchases.push(p);save();
+ cartP=[];pInv='';pMode='Cash';pDate=today();
+ renderBuy();toast('Purchase saved · stock updated');
+}
+function showPurchase(id){
+ const p=S.purchases.find(x=>x.id===id);if(!p)return;const sp=party(p.partyId);
+ openOv(`<h2>Purchase — ${fd(p.date)}</h2><p class="mut">${esc(sp?sp.name:'No supplier')}${p.inv?' · Bill '+esc(p.inv):''}</p>
+ <table><tr><th>Item</th><th class="n">Qty</th><th class="n">Rate</th><th class="n">Amt</th></tr>
+ ${p.lines.map((l,i)=>`<tr><td>${esc(l.name)}<label style="display:flex;align-items:center;gap:4px;margin-top:4px;font-size:11px;color:var(--mut)">Exp <input type="date" class="pexp" data-i="${i}" value="${l.exp||''}" style="padding:3px 4px;font-size:12px"></label></td><td class="n">${r2(l.qty)} ${esc(l.unit)}</td><td class="n">${r2(l.rate)}</td><td class="n">${inr(l.qty*l.rate)}</td></tr>`).join('')}</table>
+ <div class="tot"><span>Total</span><span>${inr(p.total)}</span></div><p class="mut">Paid ${inr(p.paid)} (${esc(p.mode)})</p>
+ <button class="btn lt" style="width:100%;margin-bottom:8px" onclick="savePurExp('${id}')">Save expiry dates</button>
+ <div class="row"><button class="btn rd" onclick="delPurchase('${id}')">Delete</button><button class="btn" onclick="closeOv()">Close</button></div>`);
+}
+function savePurExp(id){
+ if(!canWrite())return;const p=S.purchases.find(x=>x.id===id);if(!p)return;
+ document.querySelectorAll('.pexp').forEach(el=>{p.lines[+el.dataset.i].exp=el.value||''});
+ p.u=Date.now();save();closeOv();toast('Expiry dates saved');if(tab!=='sell'&&tab!=='buy')TABS[tab]();
+}
+function delPurchase(id){if(!canWrite())return;withPin(()=>ask('Delete this purchase? Its stock will be removed.',()=>{
+ kill(id);S.purchases=S.purchases.filter(x=>x.id!==id);save();toast('Purchase deleted');go(tab);
+},'Delete'))}
+
+
+/* ===== Expiry — tracked per purchase batch; oldest stock is assumed sold first (FIFO) ===== */
+const EXP_DAYS=30;
+let _carried=null,_carriedKey='';
+function carried(){const k=S.purchases.length+'|'+S.items.length+'|'+(S.purchases[S.purchases.length-1]||{}).id;if(k!==_carriedKey){_carried=new Set();S.purchases.forEach(p=>p.lines.forEach(l=>_carried.add(l.itemId)));_carriedKey=k}return _carried}
+const isLow=i=>i.stock<=i.min&&(+i.open>0||carried().has(i.id)||i.stock<0);
+const dLeft=d=>Math.round((new Date(d+'T00:00:00')-new Date(today()+'T00:00:00'))/864e5);
+const expTxt=d=>d<0?`Expired ${-d} day${d===-1?'':'s'} ago`:d===0?'Expires today':`${d} day${d===1?'':'s'} left`;
+function batchMap(){const m={};S.purchases.forEach(p=>p.lines.forEach(l=>{(m[l.itemId]||(m[l.itemId]=[])).push({date:p.date,qty:+l.qty||0,exp:l.exp||''})}));return m}
+function batches(it,m){
+ const list=((m||batchMap())[it.id]||[]).slice().sort((a,b)=>cmp(b.date,a.date));
+ let left=Math.max(0,+it.stock||0);const out=[];
+ for(const b of list){if(left<=0)break;const q=Math.min(left,b.qty);if(b.exp)out.push({qty:r2(q),exp:b.exp,in:b.date});left-=q}
+ if(left>0&&it.exp)out.push({qty:r2(left),exp:it.exp,in:''});
+ return out.sort((a,b)=>cmp(a.exp,b.exp));
+}
+function expiring(days){const lim=days??EXP_DAYS,m=batchMap(),out=[];S.items.forEach(it=>batches(it,m).forEach(b=>{const d=dLeft(b.exp);if(d<=lim)out.push({it,qty:b.qty,exp:b.exp,d})}));return out.sort((a,b)=>a.d-b.d)}
+
+/* ===== Stock ===== */
+let stQ='',stCat='',stLow=false,stF='0';
+function renderStock(){
+ const cats=[...new Set(S.items.map(i=>i.cat).filter(Boolean))].sort();
+ M().innerHTML=`<div class="card"><div class="row">
+  <div style="flex:2"><input id="stq" placeholder="🔍 Search items" value="${esc(stQ)}" oninput="stQ=this.value;drawStock()"></div>
+  <button class="btn am" style="flex:none" onclick="itemForm()">+ Item</button><button class="btn lt" style="flex:none" onclick="importMenu()">⬆ Bulk</button></div>
+  <div class="row"><div><select onchange="stCat=this.value;drawStock()">${opt('','All categories',stCat)}${cats.map(c=>opt(c,c,stCat)).join('')}</select></div>
+  <div><select onchange="stF=this.value;stLow=stF==='1';drawStock()">${opt('0','All stock',stF)}${opt('1','Low stock only',stF)}${opt('2','Rate not set',stF)}${opt('3','Expiring ≤ '+EXP_DAYS+' days',stF)}</select></div></div>
+  <div class="row" style="margin-bottom:0"><button class="btn gn" onclick="stockPdf(1)">📤 Stock PDF (WhatsApp)</button><button class="btn lt" style="flex:none" onclick="stockPdf(0)">⬇ PDF</button></div></div>
+ <div class="card" id="stl"></div>`;
+ drawStock();
+}
+function drawStock(){
+ const q=stQ.trim().toLowerCase();
+ const bm=batchMap(),nx={};S.items.forEach(i=>{const b=batches(i,bm);if(b.length)nx[i.id]=b[0]});
+ const list=S.items.filter(i=>(!q||(i.name+' '+(i.cat||'')).toLowerCase().includes(q))&&(!stCat||i.cat===stCat)&&(!stLow||isLow(i))&&(stF!=='2'||!(i.sell>0))&&(stF!=='3'||(nx[i.id]&&dLeft(nx[i.id].exp)<=EXP_DAYS)))
+  .sort(stF==='3'?(a,b)=>cmp(nx[a.id].exp,nx[b.id].exp):(a,b)=>a.name.localeCompare(b.name));
+ const val=list.reduce((a,i)=>a+Math.max(0,i.stock)*(i.buy||0),0);
+ const xl=i=>{const b=nx[i.id];if(!b)return '';const d=dLeft(b.exp);return `<br><span class="${d<=EXP_DAYS?'low':'mut'}">⏰ ${d<=EXP_DAYS?expTxt(d)+' · ':''}exp ${fd(b.exp)}${d<=EXP_DAYS?' ('+b.qty+' '+esc(i.unit)+')':''}</span>`};
+ $('stl').innerHTML=list.length?`<table><tr><th>Item</th><th class="n">Stock</th><th class="n">Buy</th><th class="n">Sell</th></tr>
+ ${list.map(i=>`<tr class="tap" onclick="itemForm('${i.id}')"><td>${esc(i.name)}${i.cat?`<br><span class="mut">${esc(i.cat)}</span>`:''}${xl(i)}</td><td class="n ${isLow(i)?'low':''}">${r2(i.stock)} ${esc(i.unit)}</td><td class="n">${r2(i.buy)}</td><td class="n">${r2(i.sell)}</td></tr>`).join('')}</table>
+ <p class="mut">${list.length} items · Stock value ${inr(val)} (at buy rate). Tap a row to edit.</p>`:'<p class="mut">No items. Tap “+ Item” to add.</p>';
+}
+function itemForm(id,addTo){
+ const it=id?item(id):{name:addTo?newName:'',cat:'',unit:'pcs',buy:'',sell:'',stock:0,min:0};
+ const cats=[...new Set(S.items.map(i=>i.cat).filter(Boolean))].sort();
+ openOv(`<h2>${id?'Edit item':'New item'}</h2>
+ <div class="row"><div><label>Item name *</label><input id="fn" value="${esc(it.name)}"></div></div>
+ <div class="row"><div><label>Category</label><input id="fc" value="${esc(it.cat)}" placeholder="e.g. Grains, Oil, Snacks"></div>
+  <div><label>Unit</label><select id="fu">${UNITS.map(u=>opt(u,u,it.unit)).join('')}</select></div></div>
+ ${cats.length?`<div class="mut" style="margin:-4px 0 8px">${cats.map(c=>`<span class="pill" style="cursor:pointer;margin:2px" onclick="$('fc').value=this.textContent">${esc(c)}</span>`).join('')}</div>`:''}
+ <div class="row"><div><label>Buy rate ₹</label><input id="fb" type="number" inputmode="decimal" step="any" value="${it.buy}" oninput="mg()"></div>
+  <div><label>Sell rate / MRP ₹</label><input id="fs" type="number" inputmode="decimal" step="any" value="${it.sell}" oninput="mg()"></div></div>
+ <p class="mut" id="fmg" style="margin:-4px 0 8px"></p>
+ <div class="row"><div><label>${id?'Current stock':'Opening stock'}</label><input id="fq" type="number" inputmode="decimal" step="any" value="${it.stock}"></div>
+  <div><label>Low-stock alert at</label><input id="fm" type="number" inputmode="decimal" step="any" value="${it.min}"></div></div>
+ <div class="row"><div><label>Expiry date ${id?'(stock without a purchase expiry)':'of opening stock'} — optional</label><input id="fe" type="date" value="${it.exp||''}"></div></div>
+ ${id?(()=>{const b=batches(it);return b.length?`<div class="mut" style="margin:-4px 0 8px"><b>Stock by expiry:</b> ${b.map(x=>{const d=dLeft(x.exp);return `<span class="pill ${d<0?'r':d<=EXP_DAYS?'a':''}" style="margin:2px">${x.qty} ${esc(it.unit)} · ${fd(x.exp)}</span>`}).join('')}<br>Change a batch's date from Reports → Purchase bills.</div>`:''})():''}
+ <div class="row"><button class="btn lt" onclick="closeOv()">Cancel</button>${id?`<button class="btn rd" onclick="delItem('${id}')">Delete</button>`:''}<button class="btn gn" id="fok">Save</button></div>`);
+ mg();
+ $('fok').onclick=()=>{
+  if(!canWrite())return;
+  const name=$('fn').value.trim();if(!name)return toast('Enter item name');
+  if(S.items.some(x=>x.name.toLowerCase()===name.toLowerCase()&&x.id!==id))return toast('Item with this name already exists');
+  const q=r2($('fq').value);
+  const d={name,cat:$('fc').value.trim(),unit:$('fu').value,buy:r2($('fb').value),sell:r2($('fs').value),min:r2($('fm').value),exp:$('fe').value||'',u:Date.now()};
+  let nid=id;
+  if(id){const o=item(id);d.open=r2((+o.open||0)+q-(+o.stock||0));Object.assign(o,d)}
+  else{nid=uid();S.items.push({id:nid,open:q,stock:q,...d})}
+  save();closeOv();toast('Item saved');
+  if(addTo==='addS'&&tab==='sell')addS(nid);else if(addTo==='addP'&&tab==='buy')addP(nid);else if(tab==='stock')renderStock();else go(tab);
+ };
+ setTimeout(()=>{if(!id&&$('fn'))$('fn').focus()},60);
+}
+function mg(){const b=+$('fb').value,s=+$('fs').value;$('fmg').textContent=b&&s?`Margin ${inr(s-b)} per unit (${r2((s-b)/b*100)}%)`:''}
+function delItem(id){if(!canWrite())return;withPin(()=>ask('Delete this item? Old bills will still show it.',()=>{kill(id);S.items=S.items.filter(x=>x.id!==id);save();toast('Item deleted');go(tab)},'Delete'))}
+
+
+/* ===== Item import: standard kirana list + CSV ===== */
+const STARTER={"Rice & Grains": "Rice Kolam (Loose)|kg|10;Rice Chinnor (Loose)|kg|5;Rice Basmati (Loose)|kg|5;Wheat (Loose)|kg|10;Jowar (Loose)|kg|5;Poha|kg|5;Rava / Sooji|kg|5;Daliya (Broken Wheat)|kg|2;Sabudana|kg|2;Murmura (Puffed Rice)|kg|2;HMT Rice (Loose)|kg|10;Indrayani Rice (Loose)|kg|5;Sona Masoori Rice (Loose)|kg|5;India Gate Basmati 1 kg|pcs|2;Bajra (Loose)|kg|3;Nachni / Ragi (Loose)|kg|2;Makka / Maize (Loose)|kg|2;Thick Poha (Loose)|kg|3", "Atta & Flour": "Aashirvaad Atta 5 kg|pcs|3;Aashirvaad Atta 10 kg|pcs|2;Wheat Atta (Loose)|kg|10;Maida|kg|5;Besan|kg|5;Rice Flour|kg|2;Jowar Atta|kg|2;Fortune Chakki Atta 5 kg|pcs|2;Pillsbury Atta 5 kg|pcs|2;Bajra Atta|kg|2;Nachni / Ragi Atta|kg|2;Corn Flour 100 g|pcs|3;Bhajani (Thalipeeth)|kg|2", "Pulses (Dal)": "Toor Dal|kg|5;Moong Dal|kg|3;Chana Dal|kg|3;Masoor Dal|kg|3;Urad Dal|kg|3;Moong Whole|kg|2;Kabuli Chana|kg|2;Kala Chana|kg|2;Rajma|kg|2;Matki (Moth)|kg|2;Vatana (Dried Peas)|kg|2;Tata Sampann Toor Dal 1 kg|pcs|3;Chawli (Lobia)|kg|2;Masoor Whole|kg|2;Urad Whole|kg|2;Moong Dal Chilka|kg|2;Hara Vatana (Green Peas Dry)|kg|2;Toor Dal (Premium)|kg|3", "Oil & Ghee": "Soyabean Oil 1 L Pouch|pcs|10;Sunflower Oil 1 L Pouch|pcs|5;Groundnut Oil 1 L|pcs|3;Mustard Oil 1 L|pcs|3;Soyabean Oil 15 L Tin|pcs|1;Soyabean Oil (Loose)|ltr|5;Amul Ghee 500 ml|pcs|2;Amul Ghee 1 L|pcs|2;Dalda Vanaspati 1 L|pcs|2;Fortune Soyabean Oil 1 L|pcs|5;Saffola Gold 1 L|pcs|3;Fortune Kachi Ghani Mustard Oil 1 L|pcs|3;Rice Bran Oil 1 L|pcs|3;Soyabean Oil 5 L Jar|pcs|2;Sunflower Oil 5 L Jar|pcs|2;Til Oil (Sesame) 500 ml|pcs|2;Desi Ghee (Loose)|kg|1;Gowardhan Ghee 1 L|pcs|2", "Salt & Sugar": "Tata Salt 1 kg|pcs|10;Sugar (Loose)|kg|10;Jaggery / Gud|kg|3;Sendha Namak 500 g|pcs|3;Sugar 1 kg Pack|pcs|5;Kala Namak 100 g|pcs|3;Crystal Salt (Loose)|kg|3;Mishri (Rock Sugar) 100 g|pcs|3;Gud Powder 500 g|pcs|2", "Spices & Masala": "Haldi Powder 100 g|pcs|5;Lal Mirch Powder 100 g|pcs|5;Dhaniya Powder 100 g|pcs|5;Garam Masala 100 g|pcs|3;Jeera 100 g|pcs|5;Rai (Mustard Seeds) 100 g|pcs|5;Methi Seeds 100 g|pcs|3;Ajwain 50 g|pcs|3;Saunf 100 g|pcs|3;Kali Mirch 50 g|pcs|3;Elaichi 10 g|pcs|5;Laung 10 g|pcs|5;Dalchini 10 g|pcs|3;Tej Patta|pcs|3;Hing Small Box|pcs|5;Dry Red Chilli 100 g|pcs|3;Til (Sesame) 100 g|pcs|3;Kasuri Methi 25 g|pcs|3;Imli (Tamarind) 250 g|pcs|3;Kitchen King Masala 100 g|pcs|3;Chana Masala 100 g|pcs|3;Sambhar Masala 100 g|pcs|3;Pav Bhaji Masala 100 g|pcs|3;Chicken Masala 100 g|pcs|3;Masala Sachet ₹5|pcs|20;Goda Masala 100 g|pcs|3;Kala Masala 100 g|pcs|3;Malvani Masala 100 g|pcs|2;Lal Mirch Powder (Loose)|kg|2;Haldi Powder (Loose)|kg|2;Dhaniya Powder (Loose)|kg|2;Sabut Dhaniya 100 g|pcs|3;Jeera (Loose)|kg|1;Badi Elaichi 10 g|pcs|3;Jaiphal|pcs|5;Khus Khus 50 g|pcs|2;Kalonji 50 g|pcs|2;Amchur Powder 50 g|pcs|2;Biryani Masala 50 g|pcs|3;Chhole Masala 100 g|pcs|3;Meat Masala 100 g|pcs|3;Kanda Lasun Masala 200 g|pcs|2;Kitchen King Sachet ₹5|pcs|10", "Tea & Coffee": "Tata Tea Premium 250 g|pcs|5;Red Label Tea 250 g|pcs|5;Tea Pouch ₹10|pcs|20;Nescafe Classic Sachet ₹2|pcs|20;Bru Instant Sachet ₹2|pcs|20;Nescafe Classic 50 g Jar|pcs|2;Bournvita 500 g|pcs|2;Horlicks 500 g|pcs|2;Wagh Bakri Tea 250 g|pcs|3;Society Tea 250 g|pcs|3;Brooke Bond Taaza 250 g|pcs|3;Tata Tea Agni 250 g|pcs|3;Tea (Loose)|kg|2;Bru Instant 50 g|pcs|2;Complan 500 g|pcs|1;Boost 500 g|pcs|1", "Dairy": "Milk Packet 500 ml|pcs|10;Curd Cup 400 g|pcs|5;Paneer 200 g|pcs|3;Amul Butter 100 g|pcs|3;Amul Cheese Slices|pcs|2;Amul Taaza Milk 1 L|pcs|5;Buttermilk / Chaas Pouch|pcs|5;Lassi Pouch|pcs|5;Shrikhand 250 g|pcs|2;Amul Masti Dahi 1 kg|pcs|2;Milk Powder 200 g|pcs|2", "Bread & Bakery": "White Bread 400 g|pcs|5;Brown Bread|pcs|2;Pav (6 pcs)|pcs|5;Rusk / Toast 200 g|pcs|5;Khari 200 g|pcs|3;Bun / Maska Pav|pcs|5;Cake Slice ₹10|pcs|10;Butter Toast 200 g|pcs|3;Nankhatai 200 g|pcs|2", "Biscuits": "Parle-G ₹5|pcs|20;Parle-G ₹10|pcs|10;Marie Gold ₹10|pcs|10;Good Day ₹10|pcs|10;Monaco ₹10|pcs|10;Krackjack ₹10|pcs|10;Bourbon ₹10|pcs|10;Hide & Seek ₹10|pcs|10;Tiger ₹5|pcs|10;50-50 ₹10|pcs|10;Oreo ₹10|pcs|10;Milk Bikis ₹10|pcs|10;Treat ₹10|pcs|10;Jim Jam ₹10|pcs|10;Dark Fantasy ₹30|pcs|5;NutriChoice ₹30|pcs|5;Parle-G 800 g Family Pack|pcs|3;Marie Gold 250 g|pcs|3;Little Hearts ₹10|pcs|10;Cream Biscuit ₹5|pcs|20", "Snacks & Namkeen": "Lays ₹10|pcs|10;Kurkure ₹10|pcs|10;Bingo ₹10|pcs|10;Namkeen Packet ₹10|pcs|10;Aloo Bhujia 200 g|pcs|3;Peanuts / Shengdana (Loose)|kg|3;Mixture (Loose)|kg|2;Chiwda (Loose)|kg|2;Chakli 200 g|pcs|3;Haldiram Namkeen 200 g|pcs|3;Moong Dal Namkeen 200 g|pcs|3;Banana Chips 200 g|pcs|2;Uncle Chips ₹10|pcs|10;Popcorn Packet ₹10|pcs|10;Kurkure ₹20|pcs|5;Lays ₹20|pcs|5;Farsan (Loose)|kg|2;Shev (Loose)|kg|2", "Chocolates & Sweets": "Dairy Milk ₹10|pcs|10;Dairy Milk ₹20|pcs|5;5 Star ₹10|pcs|10;KitKat ₹10|pcs|10;Munch ₹5|pcs|10;Eclairs ₹1|pcs|50;Pulse Candy ₹1|pcs|50;Melody ₹1|pcs|50;Center Fresh ₹2|pcs|20;Perk ₹10|pcs|10;Gems ₹10|pcs|10;Alpenliebe ₹1|pcs|50;Kismi Bar ₹1|pcs|50;Lollipop ₹2|pcs|20;Dairy Milk Silk ₹80|pcs|3;Soan Papdi 250 g|pcs|2", "Beverages": "Thums Up 250 ml|pcs|6;Coca-Cola 750 ml|pcs|4;Sprite 750 ml|pcs|4;Frooti ₹10|pcs|10;Maaza 250 ml|pcs|6;Mineral Water 1 L|pcs|12;Mineral Water 500 ml|pcs|12;Glucon-D 500 g|pcs|2;Tang 500 g|pcs|2;Rasna Sachet|pcs|10;Pepsi 750 ml|pcs|4;Limca 750 ml|pcs|4;Mountain Dew 750 ml|pcs|4;Thums Up 2 L|pcs|3;Slice 250 ml|pcs|6;Sting ₹20|pcs|6;Real Juice 1 L|pcs|2;Soda Bottle 600 ml|pcs|6;Mineral Water 20 L Jar|pcs|2;Rooh Afza 750 ml|pcs|2", "Instant & Packaged Food": "Maggi Noodles 70 g|pcs|20;Maggi 4-Pack|pcs|5;Yippee Noodles|pcs|10;Knorr Soup Sachet|pcs|5;Vermicelli / Sevai 400 g|pcs|3;Pasta 400 g|pcs|3;Cornflakes 250 g|pcs|2;Oats 500 g|pcs|2;Tomato Ketchup 500 g|pcs|3;Mixed Fruit Jam 500 g|pcs|2;Pickle 400 g|pcs|3;Papad 200 g|pcs|3;Maggi Masala-ae-Magic ₹5|pcs|20;Top Ramen Noodles|pcs|10;Ching's Schezwan Chutney|pcs|3;Ching's Hakka Noodles|pcs|3;Soy Sauce 200 g|pcs|2;Vinegar 500 ml|pcs|2;Gulab Jamun Mix 200 g|pcs|2;Custard Powder 100 g|pcs|2;Baking Soda 100 g|pcs|3;Baking Powder 100 g|pcs|2;Jelly Crystal 90 g|pcs|2;Peanut Butter 340 g|pcs|1;Honey 250 g|pcs|2;Kissan Sauce Sachet|pcs|10;Mango Pickle (Loose)|kg|1;Sabudana Papad|pcs|3;Ready Upma / Poha Mix|pcs|2", "Dry Fruits": "Kaju (Cashew) 100 g|pcs|3;Badam (Almond) 100 g|pcs|3;Kishmish (Raisins) 100 g|pcs|3;Khobra (Dry Coconut)|kg|1;Pista 100 g|pcs|2;Akhrot (Walnut) 100 g|pcs|2;Khajur (Dates) 500 g|pcs|2;Anjeer 100 g|pcs|2;Makhana 100 g|pcs|2;Charoli 50 g|pcs|2;Kaju (Loose)|kg|1;Badam (Loose)|kg|1", "Personal Care": "Lux Soap|pcs|6;Lifebuoy Soap|pcs|6;Dettol Soap|pcs|6;Santoor Soap|pcs|6;Cinthol Soap|pcs|4;Medimix Soap|pcs|4;Shampoo Sachet ₹1|pcs|50;Clinic Plus Shampoo 175 ml|pcs|2;Parachute Coconut Oil 100 ml|pcs|5;Navratna Oil 100 ml|pcs|3;Vaseline 100 ml|pcs|2;Face Cream Small|pcs|3;Talcum Powder 100 g|pcs|3;Shaving Cream|pcs|2;Razor / Blade|pcs|5;Sanitary Pads (Whisper/Stayfree)|pcs|5;Hand Wash Refill|pcs|2;Hamam Soap|pcs|4;Pears Soap|pcs|4;Godrej No.1 Soap|pcs|6;Dove Soap|pcs|3;Rexona Soap|pcs|4;Margo Neem Soap|pcs|3;Detergent Soap for Bath (Local)|pcs|6;Sunsilk Shampoo Sachet|pcs|30;Head & Shoulders Sachet|pcs|30;Dabur Amla Hair Oil 100 ml|pcs|3;Almond Hair Oil 100 ml|pcs|3;Parachute Coconut Oil 500 ml|pcs|2;Glow & Lovely Cream|pcs|3;Boroplus Cream|pcs|3;Nivea Cream Small|pcs|2;Ponds Powder 100 g|pcs|2;Deodorant Spray|pcs|2;Gillette Guard Razor|pcs|3;Hair Dye Sachet (Godrej Expert)|pcs|5;Comb|pcs|5;Hair Clips / Rubber Band|pcs|5;Dettol Liquid 125 ml|pcs|2;Savlon Liquid 100 ml|pcs|2", "Oral Care": "Colgate Toothpaste 100 g|pcs|5;Closeup Toothpaste 80 g|pcs|3;Pepsodent Toothpaste 100 g|pcs|3;Dabur Red Paste 100 g|pcs|3;Toothbrush|pcs|5;Colgate MaxFresh 80 g|pcs|3;Sensodyne 70 g|pcs|2;Colgate Toothpaste ₹10|pcs|10;Babool Toothpaste|pcs|3;Toothbrush Kids|pcs|3;Tongue Cleaner|pcs|3", "Detergent & Cleaning": "Surf Excel Powder 1 kg|pcs|3;Wheel Powder 1 kg|pcs|3;Ghadi Powder 1 kg|pcs|3;Tide Powder 1 kg|pcs|3;Detergent Pouch ₹10|pcs|20;Rin Bar|pcs|10;Wheel Bar|pcs|10;Vim Bar|pcs|10;Vim Liquid 250 ml|pcs|3;Harpic 500 ml|pcs|3;Lizol 500 ml|pcs|2;Phenyl 1 L|pcs|3;Comfort Sachet|pcs|10;Scrubber / Scotch-Brite|pcs|5;Rin Powder 1 kg|pcs|3;Nirma Powder 1 kg|pcs|3;Surf Excel Easy Wash 500 g|pcs|3;Ariel Powder 1 kg|pcs|2;Detergent Powder (Loose)|kg|5;Surf Excel Bar|pcs|10;Nirma Bar|pcs|10;Ghadi Bar|pcs|10;Exo Bar|pcs|10;Pril Liquid 225 ml|pcs|3;Colin Glass Cleaner|pcs|2;Odonil|pcs|3;Naphthalene Balls|pcs|3;Bleaching Powder 500 g|pcs|2;Steel Scrubber|pcs|10;Broom (Jhadu)|pcs|3;Phool Jhadu|pcs|3;Floor Mop / Wiper|pcs|2;Toilet Brush|pcs|2;Ujala Liquid Blue|pcs|3;Robin Blue Sachet|pcs|10", "Household": "Matchbox|pcs|20;Candle|pcs|10;Mosquito Coil|pcs|5;Mosquito Liquid Refill|pcs|3;Garbage Bags|pcs|3;AA Battery|pcs|6;Aluminium Foil|pcs|2;Carry Bags (Pack)|pcs|2;Good Knight Refill|pcs|3;All Out Refill|pcs|3;Hit Spray|pcs|2;Mosquito Racket|pcs|1;AAA Battery|pcs|6;Tissue Paper / Napkins|pcs|3;Paper Plates (Pack)|pcs|3;Paper Cups (Pack)|pcs|3;Plastic Glasses (Pack)|pcs|3;Plastic Spoon (Pack)|pcs|3;Rope / Nylon String|pcs|2;Needle & Thread|pcs|3;Torch Small|pcs|1;Lighter|pcs|5;Kerosene Stove Wick|pcs|3;Rat Trap / Glue Pad|pcs|2", "Pooja Items": "Agarbatti|pcs|10;Kapur (Camphor)|pcs|10;Diya Batti|pcs|5;Kumkum / Haldi Pooja|pcs|5;Coconut (Pooja)|pcs|5;Dhoop Sticks|pcs|5;Kapoor Large Pack|pcs|3;Kalava / Moli Thread|pcs|5;Gulal / Rangoli Colour|pcs|5;Pooja Oil 500 ml|pcs|2;Ghee Batti|pcs|3;Supari (Loose)|kg|1;Akshata / Rice Pooja|pcs|3;Gangajal Bottle|pcs|2", "Baby Care": "Diapers Small Pack|pcs|3;Baby Powder|pcs|2;Cerelac 300 g|pcs|2;Johnson Baby Soap|pcs|2;Johnson Baby Oil|pcs|2;Baby Wipes|pcs|2;Diapers Medium Pack|pcs|2;Diapers Large Pack|pcs|2;Lactogen 400 g|pcs|1;Gripe Water|pcs|2", "Stationery": "Ball Pen|pcs|10;Pencil|pcs|10;Notebook|pcs|5;Eraser|pcs|10;Gel Pen|pcs|10;Sketch Pens (Pack)|pcs|3;Sharpener|pcs|10;Scale 15 cm|pcs|5;Glue Stick|pcs|3;Fevicol Small|pcs|3;Cello Tape|pcs|3;A4 Paper (10 sheets)|pcs|3;Long Notebook|pcs|5;Drawing Book|pcs|3;Crayons|pcs|3;Envelope|pcs|10", "Vegetables": "Onion|kg|10;Potato|kg|10;Garlic|kg|2;Ginger|kg|1;Green Chilli|kg|1;Lemon|pcs|20;Tomato|kg|5;Coriander Bunch|pcs|5;Curry Leaves Bunch|pcs|5", "Eggs & Frozen": "Egg (Single)|pcs|30;Egg Tray (30)|pcs|2;Ice Cream Cup ₹10|pcs|10;Ice Cream Cone ₹30|pcs|5;Kulfi ₹10|pcs|10;Frozen Green Peas 500 g|pcs|2;Ice Cube Pack|pcs|3", "Health & OTC": "Vicks VapoRub 25 ml|pcs|3;Vicks Cough Drops|pcs|10;Eno Sachet|pcs|10;Iodex 8 g|pcs|3;Moov 15 g|pcs|2;Band-Aid Strip|pcs|20;Cotton Roll|pcs|3;ORS Sachet|pcs|10;Hajmola|pcs|5;Dabur Chyawanprash 500 g|pcs|1;Zandu Balm|pcs|3;Hand Sanitizer 100 ml|pcs|2;Face Mask|pcs|10", "Electrical": "LED Bulb 9W|pcs|3;LED Bulb 12W|pcs|2;Zero Watt Bulb|pcs|3;Extension Board|pcs|1;2-Pin Plug|pcs|3;Insulation Tape|pcs|3;Fuse Wire|pcs|2"};
+const starterRows=()=>Object.entries(STARTER).flatMap(([cat,s])=>s.split(';').map(x=>{const[name,unit,min]=x.split('|');return{name,cat,unit,min:+min||0}}));
+const stId=n=>{let h=2166136261;n=n.trim().toLowerCase();for(let i=0;i<n.length;i++){h^=n.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return 'st_'+h.toString(36)+n.length.toString(36)};
+function importItems(rows,starter,auto){
+ const have=new Set(S.items.map(i=>i.name.trim().toLowerCase())),ids=new Set(S.items.map(i=>i.id));let add=0,skip=0;const now=Date.now();
+ rows.forEach((r,k)=>{const name=String(r.name||'').trim();if(!name)return;
+  let id=starter?stId(name):uid();
+  if(have.has(name.toLowerCase())||ids.has(id)){skip++;return}
+  if(S.del[id]){if(auto){skip++;return}id=uid()}
+  have.add(name.toLowerCase());
+  const open=r2(r.open);S.items.push({id,u:now+k,name,cat:String(r.cat||'').trim(),unit:String(r.unit||'pcs').trim().toLowerCase()||'pcs',buy:r2(r.buy),sell:r2(r.sell),open,stock:open,min:r2(r.min)});add++});
+ if(add)save();return{add,skip};
+}
+function importMenu(){
+ if(!canWrite())return;
+ const n=starterRows().length;
+ openOv(`<h2>Add items in bulk</h2>
+ <div class="card" style="background:#fffaf0"><b>Standard kirana list</b><p class="mut" style="margin:4px 0 8px">${n} common items in ${Object.keys(STARTER).length} categories — rice, atta, dal, oil, masala, biscuits, soap, detergent and more. Items you already have are skipped.</p>
+ <button class="btn am" style="width:100%" onclick="loadStarter()">Add ${n} items</button></div>
+ <div class="card"><b>From your own file (CSV)</b><p class="mut" style="margin:4px 0 8px">Columns: Item name, Category, Unit, Buy rate, Sell rate, Opening stock, Low-stock alert. Save Excel as “CSV” first.</p>
+ <div class="row" style="margin-bottom:0"><button class="btn" onclick="$('impf').click()">⬆ Choose CSV file</button><button class="btn lt" onclick="csvTemplate()">⬇ Template</button></div>
+ <input type="file" id="impf" accept=".csv,text/csv" style="display:none" onchange="importCsv(this)"></div>
+ <button class="btn lt" style="width:100%" onclick="closeOv()">Close</button>`);
+}
+function loadStarter(){const r=importItems(starterRows(),true);S.settings.starterDone=Date.now();S.settings.u=Date.now();save();importDone(r)}
+/* standard list is added automatically once per shop (after a successful sync, so all phones agree) */
+function autoStarter(){
+ if(!AUTH||!lastSyncOk||S.settings.starterDone||!lic().ok)return;
+ const r=importItems(starterRows(),true,true);
+ S.settings.starterDone=Date.now();S.settings.u=Date.now();save();
+ if(r.add){toast(r.add+' standard kirana items added — set rates at Purchase');if(tab!=='sell'&&tab!=='buy')TABS[tab]()}
+}
+function importDone(r){
+ openOv(`<h2>✔ Items added</h2><p><b>${r.add}</b> items added${r.skip?`, ${r.skip} skipped (already in your list)`:''}.</p>
+ <p class="mut">Next: set rates. The easiest way is your first <b>Purchase</b> entry — it fills the buy and sell rate automatically. Or tap any item in Stock to edit. Use the “Rate not set” filter in Stock to find them.</p>
+ <div class="row"><button class="btn lt" onclick="closeOv();stF='2';go('stock')">Show items without rate</button><button class="btn" onclick="closeOv();go(tab)">OK</button></div>`);
+}
+function parseCsv(t){
+ const out=[];let row=[],f='',q=false;t=t.replace(/^﻿/,'');
+ for(let i=0;i<t.length;i++){const c=t[i];
+  if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+  else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);out.push(row);row=[];f=''}else f+=c}
+ if(f||row.length){row.push(f);out.push(row)}
+ return out.filter(r=>r.some(x=>x.trim()));
+}
+function importCsv(inp){
+ const file=inp.files[0];if(!file)return;const rd=new FileReader();
+ rd.onload=()=>{const rows=parseCsv(rd.result);inp.value='';if(rows.length<2)return toast('File is empty');
+  const h=rows[0].map(x=>x.toLowerCase()),col=(re,d)=>{const i=h.findIndex(x=>re.test(x));return i<0?d:i};
+  const ci={name:col(/item|name/,0),cat:col(/categ/,1),unit:col(/unit/,2),buy:col(/buy|purchase|cost/,3),sell:col(/sell|mrp|sale/,4),open:col(/open|stock|qty/,5),min:col(/low|alert|min/,6)};
+  const data=rows.slice(1).map(r=>{const o={};for(const k in ci)o[k]=(r[ci[k]]||'').trim();return o}).filter(o=>o.name);
+  if(!data.length)return toast('No items found in file');
+  ask(`Add ${data.length} items from <b>${esc(file.name)}</b>? Items already in your list are skipped.`,()=>importDone(importItems(data)),'Add items');
+ };rd.readAsText(file);
+}
+function csvTemplate(){csv([['Item name','Category','Unit','Buy rate','Sell rate / MRP','Opening stock','Low-stock alert at'],['Toor Dal','Pulses (Dal)','kg','120','140','25','5'],['Parle-G ₹10','Biscuits','pcs','8.5','10','48','10']],'kirana_items_template.csv')}
+
+/* ===== Khata (customers & suppliers) ===== */
+let kType='C',kQ='';
+function renderKhata(){
+ M().innerHTML=`<div class="card"><div class="row">
+  <div><select onchange="kType=this.value;drawKhata()">${opt('C','Customers (udhaar)',kType)}${opt('S','Suppliers (dues)',kType)}</select></div>
+  <button class="btn am" style="flex:none" onclick="partyForm(kType)">+ Add</button></div>
+  <input placeholder="🔍 Search name / phone" value="${esc(kQ)}" oninput="kQ=this.value;drawKhata()"></div>
+ <div class="card" id="kl"></div>`;
+ drawKhata();
+}
+function drawKhata(){
+ const q=kQ.trim().toLowerCase();
+ const list=S.parties.filter(p=>p.type===kType&&(!q||(p.name+' '+(p.phone||'')).toLowerCase().includes(q))).map(p=>({p,b:bal(p.id)})).sort((a,b)=>b.b-a.b);
+ const tot=list.reduce((a,x)=>a+Math.max(0,x.b),0);
+ $('kl').innerHTML=list.length?`<div class="tot"><span>${kType==='C'?'Total to receive':'Total to pay'}</span><span>${inr(tot)}</span></div>
+ <table><tr><th>Name</th><th class="n">Balance</th></tr>${list.map(x=>`<tr class="tap" onclick="ledger('${x.p.id}')"><td>${esc(x.p.name)}${x.p.phone?`<br><span class="mut">${esc(x.p.phone)}</span>`:''}</td><td class="n ${x.b>0?'low':''}">${inr(x.b)}</td></tr>`).join('')}</table>`
+ :`<p class="mut">No ${kType==='C'?'customers':'suppliers'} yet.</p>`;
+}
+function partyForm(type,id,fromCart){
+ const p=id?party(id):{name:'',phone:'',open:0};
+ const T=type==='C'?'customer':'supplier';
+ openOv(`<h2>${id?'Edit':'New'} ${T}</h2>
+ <div class="row"><div><label>Name *</label><input id="pn" value="${esc(p.name)}"></div></div>
+ <div class="row"><div><label>Mobile</label><input id="pp" type="tel" inputmode="tel" value="${esc(p.phone)}"></div>
+  <div><label>Old balance ₹ ${type==='C'?'(they owe you)':'(you owe them)'}</label><input id="po" type="number" inputmode="decimal" value="${p.open||''}"></div></div>
+ <div class="row"><button class="btn lt" onclick="closeOv()">Cancel</button>${id?`<button class="btn rd" onclick="delParty('${id}')">Delete</button>`:''}<button class="btn gn" id="pok">Save</button></div>`);
+ $('pok').onclick=()=>{
+  if(!canWrite())return;
+  const name=$('pn').value.trim();if(!name)return toast('Enter name');
+  const d={name,phone:$('pp').value.trim(),open:r2($('po').value),u:Date.now()};let nid=id;
+  if(id)Object.assign(party(id),d);else{nid=uid();S.parties.push({id:nid,type,...d})}
+  save();closeOv();toast('Saved');
+  if(fromCart&&tab==='sell'){sParty=nid;drawCartS()}else if(fromCart&&tab==='buy'){pParty=nid;drawCartP()}
+  else if(id)ledger(id);else go(tab);
+ };
+ setTimeout(()=>{if(!id&&$('pn'))$('pn').focus()},60);
+}
+function delParty(id){
+ const used=S.sales.some(x=>x.partyId===id)||S.purchases.some(x=>x.partyId===id)||S.payments.some(x=>x.partyId===id);
+ if(used)return toast('Has entries — cannot delete');
+ withPin(()=>ask('Delete this person?',()=>{kill(id);S.parties=S.parties.filter(x=>x.id!==id);save();go(tab)},'Delete'));
+}
+function ledger(pid){
+ const p=party(pid),C=p.type==='C';let rows=[];
+ if(+p.open)rows.push({date:'',d:'Old balance',dr:+p.open,cr:0});
+ (C?S.sales:S.purchases).filter(x=>x.partyId===pid).forEach(x=>rows.push({date:x.date,d:C?'Bill #'+bn(x):'Purchase'+(x.inv?' '+x.inv:''),dr:x.total,cr:x.paid,open:C?`showBill('${x.id}')`:`showPurchase('${x.id}')`}));
+ S.payments.filter(x=>x.partyId===pid).forEach(x=>rows.push({date:x.date,d:(C?'Received':'Paid')+' · '+x.mode+(x.note?' · '+x.note:''),dr:0,cr:x.amount,pay:x.id}));
+ rows.sort((a,b)=>a.date.localeCompare(b.date));
+ let run=0;rows.forEach(r=>{run+=r.dr-r.cr;r.bal=run});
+ const b=bal(pid);
+ const msg=`Namaste ${p.name} ji, your pending balance at ${S.settings.shop} is ₹${b}. Kindly pay at your convenience. Thank you 🙏`;
+ openOv(`<h2>${esc(p.name)}</h2><p class="mut">${esc(p.phone||'No mobile')} · <a href="#" onclick="partyForm('${p.type}','${pid}');return false">Edit</a></p>
+ <div class="tot"><span>${C?'Balance to receive':'Balance to pay'}</span><span class="${b>0?'low':''}">${inr(b)}</span></div>
+ <div class="row"><div><label>${C?'Amount received':'Amount paid'} ₹</label><input id="ya" type="number" inputmode="decimal"></div>
+  <div><label>Mode</label><select id="ym">${opt('Cash','Cash')}${opt('UPI','UPI')}</select></div></div>
+ <div class="row"><div><input id="yn" placeholder="Note (optional)"></div><button class="btn gn" style="flex:none" onclick="savePay('${pid}')">${C?'Receive':'Pay'}</button></div>
+ ${C&&b>0?`<a class="btn lt" style="display:block;text-align:center;text-decoration:none;margin-bottom:10px" target="_blank" href="${waLink(p.phone,msg)}">📲 Send WhatsApp reminder</a>`:''}
+ <button class="btn lt" style="width:100%;margin-bottom:10px" onclick="ledgerPdf('${pid}')">📄 Send statement PDF</button>
+ <table><tr><th>Date</th><th>Detail</th><th class="n">${C?'Bill':'Purchase'}</th><th class="n">${C?'Recd':'Paid'}</th><th class="n">Bal</th></tr>
+ ${rows.map(r=>`<tr${r.open?` class="tap" onclick="${r.open}"`:''}><td class="mut">${fd(r.date).slice(0,5)}</td><td>${esc(r.d)}${r.pay?` <a href="#" onclick="delPay('${r.pay}','${pid}');return false" class="mut">✕</a>`:''}</td><td class="n">${r.dr?r2(r.dr):''}</td><td class="n">${r.cr?r2(r.cr):''}</td><td class="n">${r2(r.bal)}</td></tr>`).join('')||'<tr><td colspan="5" class="mut">No entries yet</td></tr>'}</table>
+ <div class="row" style="margin-top:10px"><button class="btn" onclick="closeOv();go(tab)">Close</button></div>`);
+}
+function savePay(pid){
+ if(!canWrite())return;
+ const a=r2($('ya').value);if(a<=0)return toast('Enter amount');
+ S.payments.push({id:uid(),u:Date.now(),date:today(),partyId:pid,amount:a,mode:$('ym').value,note:$('yn').value.trim()});
+ save();toast('Saved');ledger(pid);
+}
+function delPay(id,pid){if(!canWrite())return;withPin(()=>ask('Delete this payment entry?',()=>{kill(id);S.payments=S.payments.filter(x=>x.id!==id);save();ledger(pid)},'Delete'))}
+
+/* ===== Reports ===== */
+let rFrom='',rTo='',rView='sum',rCat='';
+const catOf=l=>(item(l.itemId)||{}).cat||'Other';
+const allCats=()=>[...new Set(S.items.map(i=>i.cat||'Other'))].sort();
+const catOpts=(sel,all)=>opt('',all||'All categories',sel)+allCats().map(c=>opt(c,c,sel)).join('');
+const inR=d=>d>=rFrom&&d<=rTo;
+const fl=lines=>rCat?lines.filter(l=>catOf(l)===rCat):lines;
+const hasCat=x=>!rCat||x.lines.some(l=>catOf(l)===rCat);
+const RVIEWS=[['sum','Summary'],['cat','Category-wise sale & purchase'],['items','Item-wise sale & profit'],['pitems','Item-wise purchase'],['bills','Sales bills'],['pur','Purchase bills'],['pay','Payments received / paid']];
+const CATVIEWS=['items','pitems','bills','pur'];
+function renderReports(){
+ if(!rFrom){rTo=today();rFrom=rTo.slice(0,8)+'01'}
+ M().innerHTML=`<div class="card"><div class="row">
+  <div><label>From</label><input type="date" value="${rFrom}" onchange="rFrom=this.value;drawRep()"></div>
+  <div><label>To</label><input type="date" value="${rTo}" onchange="rTo=this.value;drawRep()"></div></div>
+  <div class="row"><div><select onchange="rView=this.value;renderReports()">${RVIEWS.map(([v,t])=>opt(v,t,rView)).join('')}</select></div>
+  ${CATVIEWS.includes(rView)?`<div><select onchange="rCat=this.value;drawRep()">${catOpts(rCat)}</select></div>`:''}</div>
+  <div class="row" style="margin-bottom:0"><button class="btn gn" onclick="pdfMenu()">📄 PDF / WhatsApp</button><button class="btn lt" style="flex:none" onclick="expRep()">⬇ Excel</button></div></div>
+ <div id="rp"></div>`;
+ drawRep();
+}
+function rangeData(){return{sl:S.sales.filter(s=>inR(s.date)),pl:S.purchases.filter(p=>inR(p.date)),py:S.payments.filter(p=>inR(p.date))}}
+function itemAgg(sales){
+ const m={};sales.forEach(s=>fl(s.lines).forEach(l=>{const k=l.itemId||l.name;const o=m[k]||(m[k]={name:l.name,unit:l.unit,cat:catOf(l),qty:0,amt:0,profit:0});o.qty+=l.qty;o.amt+=l.qty*l.rate;o.profit+=(l.rate-(l.cost||0))*l.qty}));
+ return Object.values(m).sort((a,b)=>b.amt-a.amt);
+}
+function pItemAgg(pur){
+ const m={};pur.forEach(p=>fl(p.lines).forEach(l=>{const k=l.itemId||l.name;const o=m[k]||(m[k]={name:l.name,unit:l.unit,cat:catOf(l),qty:0,amt:0});o.qty+=l.qty;o.amt+=l.qty*l.rate}));
+ Object.values(m).forEach(o=>o.avg=o.qty?o.amt/o.qty:0);
+ return Object.values(m).sort((a,b)=>b.amt-a.amt);
+}
+function catAgg(sl,pl){
+ const m={},g=c=>m[c]||(m[c]={cat:c,sale:0,profit:0,qty:0,pur:0});
+ sl.forEach(s=>s.lines.forEach(l=>{const o=g(catOf(l));o.sale+=l.qty*l.rate;o.profit+=(l.rate-(l.cost||0))*l.qty}));
+ pl.forEach(p=>p.lines.forEach(l=>{g(catOf(l)).pur+=l.qty*l.rate}));
+ return Object.values(m).sort((a,b)=>b.sale-a.sale);
+}
+function sumData(sl,pl,py){
+ const by=m=>sum(sl.filter(s=>s.mode===m),'paid');
+ const sales=sum(sl,'total'),profit=sl.reduce((a,s)=>a+saleProfit(s),0);
+ return{sales,profit,margin:sales?r2(profit/sales*100):0,bills:sl.length,pur:sum(pl,'total'),purN:pl.length,disc:sum(sl,'disc'),
+  cash:by('Cash')+sl.filter(s=>s.mode==='Part').reduce((a,s)=>a+s.paid,0),upi:by('UPI'),
+  udGiven:sl.reduce((a,s)=>a+s.total-s.paid,0),udRecd:sum(py.filter(x=>party(x.partyId)?.type==='C'),'amount'),
+  supPaid:sum(py.filter(x=>party(x.partyId)?.type==='S'),'amount'),purCredit:pl.reduce((a,p)=>a+p.total-p.paid,0)};
+}
+const totRow=(cells)=>`<tr style="font-weight:700;background:#f4f5f8">${cells}</tr>`;
+function drawRep(){
+ const{sl,pl,py}=rangeData(),el=$('rp');
+ if(rView==='sum'){
+  const d=sumData(sl,pl,py);
+  el.innerHTML=`<div class="kpis">${kpi('Total sales',inr(d.sales),d.bills+' bills')}${kpi('Gross profit',inr(d.profit),d.sales?d.margin+'% margin':'')}
+  ${kpi('Total purchase',inr(d.pur),d.purN+' entries')}${kpi('Discount given',inr(d.disc))}
+  ${kpi('Cash sales',inr(d.cash),'incl. part paid')}${kpi('UPI sales',inr(d.upi))}
+  ${kpi('Udhaar given',inr(d.udGiven))}${kpi('Udhaar received',inr(d.udRecd))}</div>
+  <div class="card"><table><tr><td>Paid to suppliers (later payments)</td><td class="n">${inr(d.supPaid)}</td></tr>
+  <tr><td>Purchase on credit</td><td class="n">${inr(d.purCredit)}</td></tr></table>
+  <p class="mut">Profit = (sale rate − buy rate at time of sale) × qty − discount.</p></div>`;
+ }else if(rView==='cat'){
+  const a=catAgg(sl,pl);
+  el.innerHTML=`<div class="card">${a.length?`<table><tr><th>Category</th><th class="n">Sale</th><th class="n">Profit</th><th class="n">Purchase</th></tr>
+  ${a.map(o=>`<tr class="tap" onclick="rCat='${esc(o.cat).replace(/'/g,"\\'")}';rView='items';renderReports()"><td>${esc(o.cat)}</td><td class="n">${inr(o.sale)}</td><td class="n">${inr(o.profit)}</td><td class="n">${inr(o.pur)}</td></tr>`).join('')}
+  ${totRow(`<td>Total</td><td class="n">${inr(a.reduce((x,o)=>x+o.sale,0))}</td><td class="n">${inr(a.reduce((x,o)=>x+o.profit,0))}</td><td class="n">${inr(a.reduce((x,o)=>x+o.pur,0))}</td>`)}</table>
+  <p class="mut">Tap a category to see its items. Sale is before bill discount.</p>`:'<p class="mut">No sales or purchases in this period.</p>'}</div>`;
+ }else if(rView==='items'){
+  const a=itemAgg(sl);
+  el.innerHTML=`<div class="card">${a.length?`<table><tr><th>Item</th><th class="n">Qty</th><th class="n">Sale</th><th class="n">Profit</th></tr>${a.map(o=>`<tr><td>${esc(o.name)}<br><span class="mut">${esc(o.cat)}</span></td><td class="n">${r2(o.qty)} ${esc(o.unit||'')}</td><td class="n">${inr(o.amt)}</td><td class="n">${inr(o.profit)}</td></tr>`).join('')}
+  ${totRow(`<td>Total</td><td></td><td class="n">${inr(a.reduce((x,o)=>x+o.amt,0))}</td><td class="n">${inr(a.reduce((x,o)=>x+o.profit,0))}</td>`)}</table>`:'<p class="mut">No sales in this period.</p>'}</div>`;
+ }else if(rView==='pitems'){
+  const a=pItemAgg(pl);
+  el.innerHTML=`<div class="card">${a.length?`<table><tr><th>Item</th><th class="n">Qty</th><th class="n">Avg rate</th><th class="n">Amount</th></tr>${a.map(o=>`<tr><td>${esc(o.name)}<br><span class="mut">${esc(o.cat)}</span></td><td class="n">${r2(o.qty)} ${esc(o.unit||'')}</td><td class="n">${r2(o.avg)}</td><td class="n">${inr(o.amt)}</td></tr>`).join('')}
+  ${totRow(`<td>Total</td><td></td><td></td><td class="n">${inr(a.reduce((x,o)=>x+o.amt,0))}</td>`)}</table>`:'<p class="mut">No purchases in this period.</p>'}</div>`;
+ }else if(rView==='bills'){
+  const b=sl.filter(hasCat);
+  el.innerHTML=`<div class="card">${b.length?`<table>${b.slice().reverse().map(billRow).join('')}</table><p class="mut">${b.length} bills · ${inr(sum(b,'total'))}</p>`:'<p class="mut">No bills in this period.</p>'}</div>`;
+ }else if(rView==='pur'){
+  const b=pl.filter(hasCat);
+  el.innerHTML=`<div class="card">${b.length?`<table><tr><th>Date</th><th>Supplier</th><th class="n">Total</th><th class="n">Paid</th></tr>${b.slice().reverse().map(p=>`<tr class="tap" onclick="showPurchase('${p.id}')"><td>${fd(p.date)}</td><td>${esc(party(p.partyId)?.name||'—')}${p.inv?`<br><span class="mut">${esc(p.inv)}</span>`:''}</td><td class="n">${inr(p.total)}</td><td class="n">${inr(p.paid)}</td></tr>`).join('')}
+  ${totRow(`<td>Total</td><td></td><td class="n">${inr(sum(b,'total'))}</td><td class="n">${inr(sum(b,'paid'))}</td>`)}</table>`:'<p class="mut">No purchases in this period.</p>'}</div>`;
+ }else{
+  el.innerHTML=`<div class="card">${py.length?`<table><tr><th>Date</th><th>Name</th><th>Type</th><th class="n">Amount</th></tr>${py.slice().reverse().map(x=>{const p=party(x.partyId);return `<tr class="tap" onclick="ledger('${x.partyId}')"><td>${fd(x.date)}</td><td>${esc(p?.name||'—')}</td><td>${p?.type==='C'?'Received':'Paid'} · ${esc(x.mode)}</td><td class="n">${inr(x.amount)}</td></tr>`}).join('')}</table>`:'<p class="mut">No payments in this period.</p>'}</div>`;
+ }
+}
+function expRep(){
+ const{sl,pl}=rangeData(),tag=rFrom+'_to_'+rTo+(rCat&&CATVIEWS.includes(rView)?'_'+rCat:'');
+ if(rView==='cat')return csv([['Category','Sale','Profit','Purchase'],...catAgg(sl,pl).map(o=>[o.cat,r2(o.sale),r2(o.profit),r2(o.pur)])],'categorywise_'+tag+'.csv');
+ if(rView==='items')return csv([['Item','Category','Unit','Qty','Sale','Profit'],...itemAgg(sl).map(o=>[o.name,o.cat,o.unit,r2(o.qty),r2(o.amt),r2(o.profit)])],'itemwise_sale_'+tag+'.csv');
+ if(rView==='pitems')return csv([['Item','Category','Unit','Qty','Avg rate','Amount'],...pItemAgg(pl).map(o=>[o.name,o.cat,o.unit,r2(o.qty),r2(o.avg),r2(o.amt)])],'itemwise_purchase_'+tag+'.csv');
+ if(rView==='pur')return csv([['Date','Supplier','Bill No','Item','Category','Qty','Unit','Rate','Amount','Bill Total','Paid','Mode'],...pl.flatMap(p=>fl(p.lines).map(l=>[fd(p.date),party(p.partyId)?.name||'',p.inv,l.name,catOf(l),l.qty,l.unit,l.rate,r2(l.qty*l.rate),p.total,p.paid,p.mode]))],'purchases_'+tag+'.csv');
+ if(rView==='pay')return csv([['Date','Name','Type','Mode','Amount','Note'],...S.payments.filter(x=>inR(x.date)).map(x=>{const p=party(x.partyId);return[fd(x.date),p?.name||'',p?.type==='C'?'Received':'Paid',x.mode,x.amount,x.note]})],'payments_'+tag+'.csv');
+ csv([['Bill No','Date','Time','Customer','Item','Category','Qty','Unit','Rate','Amount','Discount','Bill Total','Paid','Mode'],...sl.flatMap(s=>fl(s.lines).map(l=>[bn(s),fd(s.date),s.time,party(s.partyId)?.name||'Walk-in',l.name,catOf(l),l.qty,l.unit,l.rate,r2(l.qty*l.rate),s.disc,s.total,s.paid,s.mode]))],'sales_'+tag+'.csv');
+}
+
+/* ===== PDF reports — drawn on canvas → JPEG pages → PDF (no library; ₹ and Hindi/Marathi names work) ===== */
+function pdfMenu(){
+ const cur=RVIEWS.find(v=>v[0]===rView)[1];
+ openOv(`<h2>📄 PDF report</h2><p class="mut">${fd(rFrom)} to ${fd(rTo)}</p>
+ <label style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="radio" name="pk" value="full" checked style="width:auto"> <span><b>Full report</b> — summary, category-wise, item-wise sale &amp; purchase, all bills, purchases, payments</span></label>
+ <label style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="radio" name="pk" value="cur" style="width:auto"> <span>Only this view: <b>${esc(cur)}</b>${rCat&&CATVIEWS.includes(rView)?' · '+esc(rCat):''}</span></label>
+ <div class="row" style="margin-top:12px"><button class="btn gn" onclick="repPdf(1)">📤 Share (WhatsApp)</button><button class="btn lt" onclick="repPdf(0)">⬇ Download</button></div>
+ <button class="btn lt" style="width:100%" onclick="closeOv()">Cancel</button>`);
+}
+function repBlocks(view){
+ const{sl,pl,py}=rangeData(),B=[],R=x=>inr(x),catTag=rCat&&CATVIEWS.includes(view)?' — '+rCat:'';
+ if(view==='sum'){const d=sumData(sl,pl,py);
+  B.push({t:'h',x:'Summary'},{t:'kpis',x:[['Total sales',R(d.sales),d.bills+' bills'],['Gross profit',R(d.profit),d.margin+'% margin'],['Total purchase',R(d.pur),d.purN+' entries'],
+   ['Cash sales',R(d.cash),'incl. part paid'],['UPI sales',R(d.upi),''],['Discount given',R(d.disc),''],['Udhaar given',R(d.udGiven),''],['Udhaar received',R(d.udRecd),''],['Paid to suppliers',R(d.supPaid),'later payments']]});}
+ if(view==='cat'){const a=catAgg(sl,pl);if(a.length)B.push({t:'h',x:'Category-wise sale & purchase'},{t:'tb',w:[.4,.2,.2,.2],al:'lrrr',hd:['Category','Sale','Profit','Purchase'],
+  rows:a.map(o=>[o.cat,R(o.sale),R(o.profit),R(o.pur)]),tot:['Total',R(a.reduce((x,o)=>x+o.sale,0)),R(a.reduce((x,o)=>x+o.profit,0)),R(a.reduce((x,o)=>x+o.pur,0))]});}
+ if(view==='items'){const a=itemAgg(sl);if(a.length)B.push({t:'h',x:'Item-wise sale & profit'+catTag},{t:'tb',w:[.36,.2,.14,.15,.15],al:'llrrr',hd:['Item','Category','Qty','Sale','Profit'],
+  rows:a.map(o=>[o.name,o.cat,r2(o.qty)+' '+(o.unit||''),R(o.amt),R(o.profit)]),tot:['Total','','',R(a.reduce((x,o)=>x+o.amt,0)),R(a.reduce((x,o)=>x+o.profit,0))]});}
+ if(view==='pitems'){const a=pItemAgg(pl);if(a.length)B.push({t:'h',x:'Item-wise purchase'+catTag},{t:'tb',w:[.36,.2,.14,.13,.17],al:'llrrr',hd:['Item','Category','Qty','Avg rate','Amount'],
+  rows:a.map(o=>[o.name,o.cat,r2(o.qty)+' '+(o.unit||''),r2(o.avg),R(o.amt)]),tot:['Total','','','',R(a.reduce((x,o)=>x+o.amt,0))]});}
+ if(view==='bills'){const b=sl.filter(hasCat);if(b.length)B.push({t:'h',x:'Sales bills'+catTag},{t:'tb',w:[.12,.16,.3,.12,.15,.15],al:'lllrrr',hd:['Bill','Date','Customer','Mode','Total','Udhaar'],
+  rows:b.map(s=>['#'+bn(s),fd(s.date),party(s.partyId)?.name||'Walk-in',s.mode,R(s.total),s.total-s.paid>0?R(s.total-s.paid):'']),tot:['Total','',b.length+' bills','',R(sum(b,'total')),R(b.reduce((x,s)=>x+s.total-s.paid,0))]});}
+ if(view==='pur'){const b=pl.filter(hasCat);if(b.length)B.push({t:'h',x:'Purchase bills'+catTag},{t:'tb',w:[.16,.32,.16,.12,.12,.12],al:'lllrrr',hd:['Date','Supplier','Bill no.','Mode','Total','Paid'],
+  rows:b.map(p=>[fd(p.date),party(p.partyId)?.name||'—',p.inv||'',p.mode,R(p.total),R(p.paid)]),tot:['Total','','','',R(sum(b,'total')),R(sum(b,'paid'))]});}
+ if(view==='pay'){if(py.length)B.push({t:'h',x:'Payments received / paid'},{t:'tb',w:[.16,.34,.2,.3],al:'lllr',hd:['Date','Name','Type','Amount'],
+  rows:py.map(x=>{const p=party(x.partyId);return[fd(x.date),p?.name||'—',(p?.type==='C'?'Received':'Paid')+' · '+x.mode,R(x.amount)]})});}
+ return B;
+}
+function repPdf(share){
+ const full=(document.querySelector('input[name=pk]:checked')||{}).value==='full';
+ const keep=rCat;if(full)rCat='';
+ const blocks=full?['sum','cat','items','pitems','bills','pur','pay'].flatMap(repBlocks):repBlocks(rView);
+ rCat=keep;
+ const title=full?'Business report':RVIEWS.find(v=>v[0]===rView)[1];
+ if(!blocks.length)blocks.push({t:'p',x:'No entries in this period.'});
+ const blob=makePdf(title,fd(rFrom)+' to '+fd(rTo),blocks);
+ closeOv();
+ outPdf(blob,(full?'Report':title.replace(/[^A-Za-z]+/g,'_'))+'_'+rFrom+'_to_'+rTo+'.pdf',`${S.settings.shop} — ${title} (${fd(rFrom)} to ${fd(rTo)})`,share);
+}
+function stockPdf(share){
+ const q=stQ.trim().toLowerCase();
+ const bm=batchMap(),nx={};S.items.forEach(i=>{const b=batches(i,bm);if(b.length)nx[i.id]=b[0]});
+ const list=S.items.filter(i=>(!q||(i.name+' '+(i.cat||'')).toLowerCase().includes(q))&&(!stCat||i.cat===stCat)&&(!stLow||isLow(i))&&(stF!=='2'||!(i.sell>0))&&(stF!=='3'||(nx[i.id]&&dLeft(nx[i.id].exp)<=EXP_DAYS)))
+  .sort(stF==='3'?(a,b)=>cmp(nx[a.id].exp,nx[b.id].exp):(a,b)=>(a.cat||'').localeCompare(b.cat||'')||a.name.localeCompare(b.name));
+ const val=list.reduce((a,i)=>a+Math.max(0,i.stock)*(i.buy||0),0);
+ const t=(stF==='3'?'Expiring within '+EXP_DAYS+' days':stLow?'Low stock list':'Stock list')+(stCat?' — '+stCat:'');
+ const ex=list.filter(i=>nx[i.id]&&dLeft(nx[i.id].exp)<=EXP_DAYS).length;
+ const blob=makePdf(t,'As on '+fd(today()),[{t:'kpis',x:[['Items',String(list.length),''],['Stock value',inr(val),'at buy rate'],[stF==='3'?'Expiring / expired':'Low stock',String(stF==='3'?ex:list.filter(i=>isLow(i)).length),'items']]},
+  {t:'tb',w:[.27,.15,.12,.22,.12,.12],al:'llrlrr',hd:['Item','Category','Stock','Next expiry','Buy','Sell'],
+   rows:list.map(i=>{const b=nx[i.id],d=b?dLeft(b.exp):999;return{c:[i.name,i.cat||'',r2(i.stock)+' '+i.unit,b?fd(b.exp)+(d<=EXP_DAYS?(d<0?' · expired':' · '+d+'d'):''):'',r2(i.buy),r2(i.sell)],red:isLow(i)||d<=EXP_DAYS}}),tot:['Total','','','','Value',inr(val)]}]);
+ outPdf(blob,'Stock_'+today()+'.pdf',`${S.settings.shop} — ${t}`,share);
+}
+function ledgerPdf(pid){
+ const p=party(pid),C=p.type==='C';let rows=[];
+ if(+p.open)rows.push({date:'',d:'Old balance',dr:+p.open,cr:0});
+ (C?S.sales:S.purchases).filter(x=>x.partyId===pid).forEach(x=>rows.push({date:x.date,d:C?'Bill #'+bn(x)+' · '+x.lines.length+' items':'Purchase'+(x.inv?' '+x.inv:''),dr:x.total,cr:x.paid}));
+ S.payments.filter(x=>x.partyId===pid).forEach(x=>rows.push({date:x.date,d:(C?'Received':'Paid')+' · '+x.mode+(x.note?' · '+x.note:''),dr:0,cr:x.amount}));
+ rows.sort((a,b)=>a.date.localeCompare(b.date));let run=0;rows.forEach(r=>{run+=r.dr-r.cr;r.bal=run});
+ const b=bal(pid);
+ const blob=makePdf((C?'Customer':'Supplier')+' statement','As on '+fd(today()),[
+  {t:'h',x:p.name+(p.phone?'  ·  '+p.phone:'')},
+  {t:'kpis',x:[[C?'Total bills':'Total purchase',inr(rows.reduce((a,r)=>a+r.dr,0)),''],[C?'Total received':'Total paid',inr(rows.reduce((a,r)=>a+r.cr,0)),''],[C?'Balance due':'Balance to pay',inr(b),'']]},
+  {t:'tb',w:[.16,.39,.15,.15,.15],al:'llrrr',hd:['Date','Detail',C?'Bill':'Purchase',C?'Received':'Paid','Balance'],rows:rows.map(r=>[fd(r.date),r.d,r.dr?r2(r.dr):'',r.cr?r2(r.cr):'',r2(r.bal)]),tot:['','Balance','','',inr(b)]},
+  {t:'p',x:C&&b>0?`Kindly pay the balance of ${inr(b)} at your convenience. Thank you.`:'Thank you.'}]);
+ outPdf(blob,'Statement_'+p.name.replace(/[^A-Za-z0-9]+/g,'_')+'_'+today()+'.pdf',C&&b>0?`Namaste ${p.name} ji, your statement from ${S.settings.shop}. Balance due: ₹${b}.`:`Statement from ${S.settings.shop}`,true);
+}
+async function outPdf(blob,name,text,share){
+ if(share){
+  let file=null;try{file=new File([blob],name,{type:'application/pdf'})}catch(e){}
+  if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
+   try{await navigator.share({files:[file],title:name,text});return}catch(e){if(e.name==='AbortError')return}
+  }
+  download(name,blob,'application/pdf');
+  openOv(`<h2>PDF downloaded</h2><p>This browser can't share files directly. Open WhatsApp, tap 📎 → Document, and pick <b>${esc(name)}</b> from Downloads.</p><button class="btn" style="width:100%" onclick="closeOv()">OK</button>`);
+  return;
+ }
+ download(name,blob,'application/pdf');toast('PDF downloaded');
+}
+const PW=1240,PH=1754,PM=64;
+function makePdf(title,sub,blocks){
+ const pages=[];let cv,g,y,pn=0;const F="system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans','Noto Sans Devanagari',sans-serif";
+ const font=(s,b)=>g.font=(b?'700 ':'400 ')+s+'px '+F;
+ const fit=(t,w)=>{t=String(t??'');if(g.measureText(t).width<=w)return t;while(t.length&&g.measureText(t+'…').width>w)t=t.slice(0,-1);return t+'…'};
+ const st=S.settings;
+ function newPage(){
+  if(cv)pages.push(cv);pn++;cv=document.createElement('canvas');cv.width=PW;cv.height=PH;g=cv.getContext('2d');
+  g.fillStyle='#fff';g.fillRect(0,0,PW,PH);g.fillStyle='#0A1F44';g.fillRect(0,0,PW,150);g.fillStyle='#F2A900';g.fillRect(0,150,PW,6);
+  g.fillStyle='#fff';font(42,1);g.textBaseline='alphabetic';g.fillText(fit(st.shop,PW-2*PM-360),PM,66);
+  font(22);g.fillStyle='#c9d1e3';g.fillText(fit([st.addr,st.phone,st.gst?'GSTIN '+st.gst:''].filter(Boolean).join(' · '),PW-2*PM-360),PM,104);
+  g.textAlign='right';g.fillStyle='#F2A900';font(30,1);g.fillText(fit(title,420),PW-PM,66);g.fillStyle='#fff';font(22);g.fillText(sub,PW-PM,104);g.textAlign='left';
+  let fx=PM;if(LOGOIMG.complete&&LOGOIMG.naturalWidth){const lh=30,lw=lh*LOGOIMG.naturalWidth/LOGOIMG.naturalHeight;g.drawImage(LOGOIMG,PM,PH-58,lw,lh);fx=PM+lw+12}
+  g.fillStyle='#8a93a6';font(18);g.fillText('Generated '+new Date().toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})+' · ENTRIX Kirana app · 95525 52667',fx,PH-36);
+  g.textAlign='right';g.fillText('Page '+pn,PW-PM,PH-36);g.textAlign='left';
+  y=200;
+ }
+ const room=h=>{if(y+h>PH-80){newPage();return true}return false};
+ newPage();
+ for(const b of blocks){
+  if(b.t==='h'){room(110);if(y>210)y+=18;g.fillStyle='#0A1F44';font(30,1);g.fillText(b.x,PM,y+30);g.fillStyle='#F2A900';g.fillRect(PM,y+42,70,4);y+=62}
+  else if(b.t==='p'){room(50);g.fillStyle='#444';font(22);g.fillText(fit(b.x,PW-2*PM),PM,y+28);y+=48}
+  else if(b.t==='kpis'){
+   const per=3,bw=(PW-2*PM-2*16)/per,bh=104;
+   for(let i=0;i<b.x.length;i++){if(i%per===0){if(i)y+=bh+14;room(bh+10)}
+    const x=PM+(i%per)*(bw+16),[l,v,s]=b.x[i];
+    g.fillStyle='#f4f5f8';g.fillRect(x,y,bw,bh);g.fillStyle='#F2A900';g.fillRect(x,y,6,bh);
+    g.fillStyle='#6b7385';font(20);g.fillText(fit(l,bw-30),x+20,y+30);g.fillStyle='#0A1F44';font(32,1);g.fillText(fit(v,bw-30),x+20,y+70);
+    if(s){g.fillStyle='#8a93a6';font(17);g.fillText(fit(s,bw-30),x+20,y+94)}}
+   y+=bh+24;
+  }
+  else if(b.t==='tb'){
+   const W=PW-2*PM,ws=b.w.map(f=>f*W),rh=40;
+   const head=()=>{g.fillStyle='#0A1F44';g.fillRect(PM,y,W,rh+4);g.fillStyle='#fff';font(19,1);let x=PM;
+    b.hd.forEach((h,i)=>{const r=b.al[i]==='r';g.textAlign=r?'right':'left';g.fillText(fit(h,ws[i]-16),r?x+ws[i]-10:x+10,y+28);x+=ws[i]});g.textAlign='left';y+=rh+4};
+   room(rh*3);head();
+   const rows=b.rows.map(r=>Array.isArray(r)?{c:r}:r);if(b.tot)rows.push({c:b.tot,tot:1});
+   rows.forEach((r,ri)=>{
+    if(room(rh))head();
+    if(r.tot){g.fillStyle='#fff3cf';g.fillRect(PM,y,W,rh)}else if(ri%2){g.fillStyle='#f6f7fa';g.fillRect(PM,y,W,rh)}
+    g.fillStyle=r.red?'#c62828':r.tot?'#0A1F44':'#1b2333';font(21,!!r.tot);let x=PM;
+    r.c.forEach((c,i)=>{const rr=b.al[i]==='r';g.textAlign=rr?'right':'left';g.fillText(fit(c,ws[i]-16),rr?x+ws[i]-10:x+10,y+27);x+=ws[i]});g.textAlign='left';
+    g.fillStyle='#e2e5ec';g.fillRect(PM,y+rh-1,W,1);y+=rh;
+   });
+   y+=26;
+  }
+ }
+ pages.push(cv);
+ return jpegPdf(pages.map(c=>{const d=atob(c.toDataURL('image/jpeg',0.8).split(',')[1]),u=new Uint8Array(d.length);for(let i=0;i<d.length;i++)u[i]=d.charCodeAt(i);return u}));
+}
+function jpegPdf(imgs){
+ const parts=[],offs=[];let len=0;const te=new TextEncoder();
+ const put=x=>{const b=typeof x==='string'?te.encode(x):x;parts.push(b);len+=b.length};
+ const obj=(id,body)=>{offs[id]=len;put(id+' 0 obj\n'+body+'\nendobj\n')};
+ const n=imgs.length;put('%PDF-1.4\n');
+ obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+ obj(2,`<< /Type /Pages /Kids [${imgs.map((_,i)=>(3+3*i)+' 0 R').join(' ')}] /Count ${n} >>`);
+ imgs.forEach((im,i)=>{const p=3+3*i,c=p+1,x=p+2,cs=`q 595.28 0 0 841.89 0 0 cm /Im${i} Do Q`;
+  obj(p,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im${i} ${x} 0 R >> >> /Contents ${c} 0 R >>`);
+  obj(c,`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`);
+  offs[x]=len;put(`${x} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${PW} /Height ${PH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${im.length} >>\nstream\n`);put(im);put('\nendstream\nendobj\n');
+ });
+ const xo=len,N=3+3*n;let xr=`xref\n0 ${N}\n0000000000 65535 f \n`;
+ for(let i=1;i<N;i++)xr+=String(offs[i]).padStart(10,'0')+' 00000 n \n';
+ put(xr+`trailer\n<< /Size ${N} /Root 1 0 R >>\nstartxref\n${xo}\n%%EOF`);
+ return new Blob(parts,{type:'application/pdf'});
+}
+
+/* ===== Settings ===== */
+function renderSettings(){
+ const st=S.settings,l=lic();
+ M().innerHTML=`<div class="card"><h2>Account &amp; subscription</h2>
+ <table>
+  <tr><td>Login mobile</td><td class="n">${esc(AUTH.mobile)}</td></tr>
+  <tr><td>Plan</td><td class="n"><span class="pill ${l.ok?(L&&L.plan==='trial'?'':'g'):'r'}">${esc(l.plan)}</span></td></tr>
+  <tr><td>Valid till</td><td class="n">${L&&L.expiry?new Date(L.expiry).toLocaleDateString('en-IN')+` <span class="mut">(${Math.max(0,l.days)} days left)</span>`:'—'}</td></tr>
+  <tr><td>Cloud</td><td class="n mut" id="csd">${esc(cloudMsg)}</td></tr>
+ </table>
+ <div class="row" style="margin-top:10px"><a class="btn am" style="text-align:center;text-decoration:none" target="_blank" href="${renewLink()}">Renew / Buy</a><button class="btn" onclick="syncNow(true)">⟳ Sync now</button></div>
+ <div class="row"><button class="btn lt" onclick="chPass()">Change password</button><button class="btn lt" onclick="withPin(logout)">Logout</button></div>
+ <div class="row" style="margin-bottom:0"><div><label>Counter name (only if 2+ phones make bills)</label><input id="ctr" value="${esc(CTR)}" placeholder="e.g. C2" maxlength="4" autocapitalize="characters"></div><button class="btn lt" onclick="setCtr()">Set</button></div></div>
+ <div class="card"><h2>Shop details (printed on bill)</h2>
+ <div class="row"><div><label>Shop name</label><input id="ss" value="${esc(st.shop)}"></div></div>
+ <div class="row"><div><label>Address</label><input id="sa" value="${esc(st.addr)}"></div></div>
+ <div class="row"><div><label>Phone</label><input id="sp" type="tel" value="${esc(st.phone)}"></div><div><label>GSTIN (optional)</label><input id="sg" value="${esc(st.gst)}"></div></div>
+ <div class="row"><div><label>Next bill no.</label><input id="sn" type="number" value="${st.billNo}"></div><button class="btn gn" onclick="saveSet()">Save</button></div></div>
+ <div class="card"><h2>Backup</h2><p class="mut">Your data is saved in the cloud automatically. You can also keep your own copy.</p>
+ <div class="row"><button class="btn" onclick="backup()">⬇ Download backup</button><button class="btn lt" onclick="withPin(()=>$('rf').click())">⬆ Restore</button></div>
+ <input type="file" id="rf" accept=".json,application/json" style="display:none" onchange="restore(this)"></div>
+ <div class="card"><h2>Admin</h2><div class="row"><button class="btn lt" onclick="withPin(chPin)">Change PIN</button><button class="btn rd" onclick="withPin(eraseLocal)">Remove from this phone</button></div>
+ <p class="mut">Default admin PIN is 1234 — change it. PIN is needed to delete bills, purchases, items and payments.</p>
+ <p class="mut">${S.items.length} items · ${S.sales.length} bills · ${S.purchases.length} purchases · ${S.parties.length} people</p></div>
+ <p class="c"><img src="${LOGO}" alt="ENTRIX" style="height:34px"></p><p class="mut c">ENTRIX Kirana <b>v${APP_VERSION}</b> · ${VENDOR.name} · ${VENDOR.show}<br><a href="#" onclick="checkUpdate(1);return false">Check for update</a></p>`;
+}
+function saveSet(){
+ if(!canWrite())return;
+ Object.assign(S.settings,{shop:$('ss').value.trim()||'My Kirana Store',addr:$('sa').value.trim(),phone:$('sp').value.trim(),gst:$('sg').value.trim(),u:Date.now()});
+ const n=parseInt($('sn').value);if(n>0)S.settings.billNo=n;
+ save();header();toast('Saved');
+}
+function chPin(){
+ openOv(`<h2>Change PIN</h2><div class="row"><div><label>New PIN (4+ digits)</label><input id="np" type="password" inputmode="numeric"></div></div>
+ <div class="row"><button class="btn lt" onclick="closeOv()">Cancel</button><button class="btn gn" id="npok">Save</button></div>`);
+ $('npok').onclick=()=>{const v=$('np').value.trim();if(v.length<4)return toast('Min 4 digits');S.settings.pin=v;S.settings.u=Date.now();save();closeOv();toast('PIN changed')};
+}
+function setCtr(){CTR=$('ctr').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');try{localStorage.setItem('kirana_counter',CTR)}catch(e){}toast(CTR?'Bills on this phone: '+CTR+'-1, '+CTR+'-2…':'Counter name cleared')}
+function backup(){download('kirana_backup_'+today()+'.json',JSON.stringify(S),'application/json');toast('Backup downloaded')}
+function restore(inp){
+ const f=inp.files[0];if(!f)return;const rd=new FileReader();
+ rd.onload=()=>{let d;try{d=JSON.parse(rd.result)}catch(e){return toast('Not a valid backup file')}
+  if(!d||!Array.isArray(d.items)||!d.settings)return toast('Not a valid backup file');
+  if(!canWrite())return;
+  ask(`Add this backup to your shop? (${d.items.length} items, ${(d.sales||[]).length} bills) It is merged with current data.`,()=>{mergeLocal(d);save();header();go('home');toast('Restored')},'Restore');
+ };rd.readAsText(f);inp.value='';
+}
+function mergeLocal(d){
+ const cur=S;S=d;load2();migrate();const o=S;S=cur;
+ for(const id in o.del||{})S.del[id]=Math.max(S.del[id]||0,o.del[id]);
+ ['items','parties','sales','purchases','payments'].forEach(k=>S[k]=mergeArr(S[k],o[k]));
+ S.settings.billNo=Math.max(+S.settings.billNo||1,+o.settings.billNo||1);
+ sortAll();recalc();
+}
+
+/* ===== ENTRIX Kirana — accounts, subscription & cloud (Firebase Auth + Firestore REST, no SDK) =====
+   logins/{mobile}               {email, shopId, uid}        mobile-number login lookup
+   licenses/{shopId}             {uids[], shop, owner, phone, city, plan, expiry, blocked, created, history[], note}  set by ENTRIX
+   shops/{shopId}                master: settings, items, parties, deletions
+   shops/{shopId}/months/YYYY-MM that month's sales, purchases, payments
+   Every write first reads the cloud copy and merges by record id (newest edit wins). */
+const FB={key:'AIzaSyC0U3c1TVejhfs7YmSDHi2JFZ_YktaiuGo',pid:'entrix-kirana-app'};
+const VENDOR={name:'ENTRIX Innovation',wa:'919552552667',show:'+91 95525 52667'};
+const MAILDOM='@entrix-kirana.app',TRIAL_DAYS=15;
+const DOCS='https://firestore.googleapis.com/v1/projects/'+FB.pid+'/databases/(default)/documents';
+let AUTH=null,L=null;try{AUTH=JSON.parse(localStorage.getItem('kirana_auth'))}catch(e){}
+let lastSent={},pushT=null,syncing=false,again=false,fullDone=false,cloudMsg='Not synced yet',lastSyncOk=false;
+function saveAuth(){try{AUTH?localStorage.setItem('kirana_auth',JSON.stringify(AUTH)):localStorage.removeItem('kirana_auth')}catch(e){}}
+const relog=m=>{const e=new Error(m);e.relogin=true;return e};
+function authErr(m){m=m||'';
+ if(/EMAIL_EXISTS/.test(m))return 'This mobile number is already registered. Please login.';
+ if(/INVALID_LOGIN_CREDENTIALS|INVALID_PASSWORD|EMAIL_NOT_FOUND/.test(m))return 'Wrong mobile number or password';
+ if(/WEAK_PASSWORD/.test(m))return 'Password must be at least 6 characters';
+ if(/TOO_MANY_ATTEMPTS/.test(m))return 'Too many tries. Wait a few minutes and try again.';
+ if(/USER_DISABLED/.test(m))return 'This account is disabled. Contact ENTRIX.';
+ if(/OPERATION_NOT_ALLOWED|CONFIGURATION_NOT_FOUND/.test(m))return 'Login is not switched on in Firebase yet (Email/Password sign-in).';
+ return m||'Network error — check internet';}
+async function idp(path,body){
+ let r;try{r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:'+path+'?key='+FB.key,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})}catch(e){throw new Error('No internet connection')}
+ const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(authErr(j.error&&j.error.message));return j;
+}
+function setTok(j){AUTH.id=j.idToken||j.id_token;AUTH.refresh=j.refreshToken||j.refresh_token;AUTH.exp=Date.now()+((+(j.expiresIn||j.expires_in)||3600)-120)*1000;saveAuth()}
+async function token(){
+ if(AUTH.id&&Date.now()<AUTH.exp)return AUTH.id;
+ const r=await fetch('https://securetoken.googleapis.com/v1/token?key='+FB.key,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(AUTH.refresh||'')});
+ const j=await r.json().catch(()=>({}));
+ if(!r.ok){if(r.status===400)throw relog('Your login has expired or the password was changed. Please login again.');throw new Error('Token error '+r.status)}
+ setTok(j);return AUTH.id;
+}
+async function api(path,opt){
+ opt=opt||{};const h={Authorization:'Bearer '+await token()};if(opt.body)h['Content-Type']='application/json';
+ const r=await fetch(DOCS+path,{method:opt.method||'GET',headers:h,body:opt.body});
+ if(r.status===404&&!opt.method)return null;
+ if(!r.ok){const t=await r.text();const e=new Error((r.status===403?'Permission denied':'Server error '+r.status)+' '+t.slice(0,140));e.status=r.status;throw e}
+ return r.json();
+}
+async function pubGet(path){
+ let r;try{r=await fetch(DOCS+path+'?key='+FB.key)}catch(e){throw new Error('No internet connection')}
+ if(r.status===404)return null;if(!r.ok)throw new Error(r.status===403?'Server rules not set up yet':'Server error '+r.status);
+ return decF((await r.json()).fields||{});
+}
+function enc(v){if(v===null||v===undefined)return{nullValue:null};if(v instanceof Date)return{timestampValue:v.toISOString()};if(Array.isArray(v))return{arrayValue:{values:v.map(enc)}};
+ if(typeof v==='boolean')return{booleanValue:v};if(typeof v==='number')return Number.isInteger(v)?{integerValue:String(v)}:{doubleValue:v};if(typeof v==='object')return{mapValue:{fields:encF(v)}};return{stringValue:String(v)}}
+function encF(o){const f={};for(const k in o)f[k]=enc(o[k]);return f}
+function dec(v){if('stringValue'in v)return v.stringValue;if('integerValue'in v)return+v.integerValue;if('doubleValue'in v)return v.doubleValue;if('booleanValue'in v)return v.booleanValue;
+ if('timestampValue'in v)return Date.parse(v.timestampValue);if('arrayValue'in v)return(v.arrayValue.values||[]).map(dec);if('mapValue'in v)return decF(v.mapValue.fields||{});return null}
+function decF(f){const o={};for(const k in f)o[k]=dec(f[k]);return o}
+
+/* --- subscription --- */
+function lic(){
+ if(!L||!L.expiry)return{ok:true,days:999,plan:'—'};
+ const days=Math.ceil((L.expiry-Date.now())/864e5);
+ return{ok:!L.blocked&&L.expiry>Date.now(),days,plan:L.blocked?'Blocked':L.expiry<=Date.now()?'Expired':L.plan==='trial'?'Free trial':'Paid'};
+}
+const venLink=t=>'https://wa.me/'+VENDOR.wa+'?text='+encodeURIComponent(t);
+const renewLink=()=>venLink(`Namaste, I want to renew/buy ENTRIX Kirana for "${(L&&L.shop)||S.settings.shop}" (login mobile ${AUTH?AUTH.mobile:''}).`);
+function canWrite(){
+ const l=lic();if(l.ok)return true;
+ openOv(`<h2>${l.plan==='Blocked'?'Account blocked':'Subscription expired'}</h2><p>You can still see your stock, bills, khata and reports. New entries are locked until you renew.</p>
+ <a class="btn gn" style="display:block;text-align:center;text-decoration:none;margin-bottom:8px" target="_blank" href="${renewLink()}">Renew — WhatsApp ${VENDOR.show}</a>
+ <button class="btn lt" style="width:100%" onclick="closeOv()">Close</button>`);
+ return false;
+}
+function licBanner(){
+ if(!L)return '';const l=lic();
+ if(!l.ok)return `<div class="card" style="border-color:var(--red);background:#fdeeee"><b class="low">${l.plan==='Blocked'?'Account blocked':'Subscription expired'}</b><p style="margin:4px 0 8px">You can view data and reports. New bills are locked until you renew.</p><a class="btn rd" style="display:block;text-align:center;text-decoration:none" target="_blank" href="${renewLink()}">Renew now — WhatsApp ENTRIX</a></div>`;
+ if(L.plan==='trial'||l.days<=7)return `<div class="card" style="border-color:var(--amber);background:#fff8e6"><a target="_blank" href="${renewLink()}" style="float:right;font-weight:700;color:var(--navy)">${L.plan==='trial'?'Buy now':'Renew'} →</a><b>${L.plan==='trial'?'Free trial':'Subscription'}: ${l.days} day${l.days===1?'':'s'} left</b></div>`;
+ return '';
+}
+
+/* --- login / trial --- */
+const mobOk=m=>/^[6-9]\d{9}$/.test(m);
+function lMsg(m,busy){$('lMsg').textContent=m;$('lGo').disabled=!!busy}
+function heroArt(){
+ const st=[...Array(8)].map((_,i)=>`<rect x="${40+i*40}" y="66" width="40" height="30" fill="${i%2?'#fff':'#F2A900'}"/><circle cx="${60+i*40}" cy="96" r="20" fill="${i%2?'#fff':'#F2A900'}"/>`).join('');
+ const cols=['#e53935','#43a047','#1e88e5','#fdd835','#8e24aa','#fb8c00','#00897b','#d81b60'];
+ const row=(y,h)=>[...Array(11)].map((_,i)=>`<rect x="${78+i*23}" y="${y-h+(i%3)*4}" width="17" height="${h-(i%3)*4}" rx="3" fill="${cols[(i+y)%8]}"/>`).join('');
+ return `<svg viewBox="0 0 400 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kirana shop using the ENTRIX Kirana app">
+ <ellipse cx="200" cy="252" rx="185" ry="10" fill="#000" opacity=".25"/>
+ <rect x="40" y="56" width="320" height="192" rx="6" fill="#f4efe6"/>
+ <rect x="70" y="18" width="260" height="40" rx="8" fill="#c62828"/><rect x="74" y="22" width="252" height="32" rx="6" fill="none" stroke="#fff" stroke-width="2"/>
+ <text x="200" y="45" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="19" fill="#fff" letter-spacing="3">KIRANA STORE</text>
+ <rect x="58" y="110" width="284" height="138" fill="#18264a"/>
+ ${st}
+ <rect x="70" y="160" width="260" height="5" fill="#a8743e"/>${row(160,26)}
+ <rect x="70" y="200" width="260" height="5" fill="#a8743e"/>${row(200,24)}
+ <rect x="48" y="214" width="304" height="36" rx="4" fill="#F2A900"/><rect x="48" y="214" width="304" height="7" fill="#d99600"/>
+ <path d="M70 250c-6-22 0-36 18-38 18 2 24 16 18 38z" fill="#c9a26b"/><path d="M78 214c6 4 14 4 20 0" stroke="#8a6a3a" stroke-width="3" fill="none"/>
+ <path d="M112 250c-5-18 0-30 15-32 15 2 20 14 15 32z" fill="#e0c08a"/>
+ <rect x="170" y="196" width="46" height="6" rx="3" fill="#cfd6e4"/><rect x="190" y="202" width="6" height="12" fill="#cfd6e4"/><rect x="178" y="206" width="30" height="8" rx="2" fill="#9aa6bf"/>
+ <g transform="translate(262 120) rotate(8)">
+  <rect width="92" height="150" rx="14" fill="#0b1330"/><rect x="6" y="12" width="80" height="126" rx="8" fill="#fff"/>
+  <rect x="12" y="20" width="68" height="14" rx="3" fill="#0A1F44"/><rect x="16" y="25" width="30" height="4" rx="2" fill="#F2A900"/>
+  ${[44,56,68,80].map(y=>`<rect x="14" y="${y}" width="42" height="5" rx="2" fill="#cfd6e4"/><rect x="62" y="${y}" width="16" height="5" rx="2" fill="#9aa6bf"/>`).join('')}
+  <rect x="12" y="94" width="68" height="18" rx="4" fill="#e3f4e8"/><text x="46" y="107" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="11" fill="#1b7f3b">₹ 250 ✓</text>
+  <rect x="12" y="118" width="68" height="12" rx="4" fill="#25D366"/>
+ </g>
+ </svg>`;
+}
+let CFG={trialDays:TRIAL_DAYS,allowSignup:true},loginMode='';
+async function loadCfg(){
+ try{const c=await pubGet('/config/app');if(c)CFG={trialDays:Math.max(1,+c.trialDays||TRIAL_DAYS),allowSignup:c.allowSignup!==false}}catch(e){}
+ applyCfg();
+}
+function applyCfg(){
+ document.querySelectorAll('.tdays').forEach(e=>e.textContent=CFG.trialDays);
+ const t=$('trialBtn'),c=$('contactBtn');if(t)t.style.display=CFG.allowSignup?'':'none';if(c)c.style.display=CFG.allowSignup?'none':'';
+ if(!CFG.allowSignup&&loginMode==='trial')showLogin();
+}
+function showLogin(mode){
+ document.body.classList.add('out');header();closeOv();
+ const t=mode==='trial'&&CFG.allowSignup;loginMode=t?'trial':'';
+ const F=[['🧾','Fast billing','Tap items, print or WhatsApp the bill in seconds.'],['📦','Stock & expiry','Live stock, low-stock and 30-day expiry alerts.'],['📒','Udhaar khata','Customer & supplier balances with reminders.'],['📊','Reports & PDF','Daily profit, category reports, PDF on WhatsApp.']];
+ M().innerHTML=`<section class="hero"><div class="in">
+  <div><img class="hlogo" src="${LOGO}" alt="ENTRIX"><h1>ENTRIX <span>Kirana</span></h1>
+  <p>Billing, stock, purchase &amp; udhaar khata for your kirana shop — on all your phones, even offline.</p></div>
+  <div class="ill">${heroArt()}</div></div></section>
+ <div class="card lcard">
+  <h2 style="font-size:17px;margin:0 0 10px">${t?'Start your free trial':'Login to your shop'}</h2>
+  <div class="row"><button class="btn ${t?'lt':''}" onclick="showLogin()">Login</button><button id="trialBtn" class="btn ${t?'am':'lt'}" onclick="showLogin('trial')" style="${CFG.allowSignup?'':'display:none'}">Free <span class="tdays">${CFG.trialDays}</span>-day trial</button>
+  <a id="contactBtn" class="btn lt" style="${CFG.allowSignup?'display:none':''}" target="_blank" href="${venLink('Namaste, I want to start the ENTRIX Kirana app for my shop.')}">Get the app</a></div>
+  ${t?`<div class="row"><div><label>Shop name *</label><input id="lShop"></div></div>
+  <div class="row"><div><label>Owner name</label><input id="lOwner"></div><div><label>City</label><input id="lCity" value="Nagpur"></div></div>`:''}
+  <div class="row"><div><label>Mobile number *</label><input id="lMob" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile"></div></div>
+  <div class="row"><div><label>Password *</label><input id="lPw" type="password" placeholder="${t?'Create a password (min 6)':'Password'}"></div></div>
+  <button class="btn ${t?'am':''}" style="width:100%;padding:12px" id="lGo" onclick="${t?'doTrial()':'doLogin()'}">${t?'Start free trial':'Login'}</button>
+  <p class="mut" id="lMsg" style="min-height:18px;margin:8px 0 0"></p>
+  <p class="mut" style="margin:4px 0 0">${t?'No payment needed. <span class="tdays">'+CFG.trialDays+'</span> days free, then a small yearly fee. All phones of your shop log in with this mobile and password.':'Forgot password? Contact ENTRIX to reset it.'}</p>
+ </div>
+ <div class="feat">${F.map(([i,h,d])=>`<div><i>${i}</i><b>${h}</b><span class="mut">${d}</span></div>`).join('')}</div>
+ <div class="wfoot"><img src="${LOGO}" alt="ENTRIX">ENTRIX Innovation, Nagpur · <a target="_blank" href="${venLink('Namaste, I want to know about the ENTRIX Kirana app.')}">WhatsApp ${VENDOR.show}</a><br>Version ${APP_VERSION}</div>`;
+ window.scrollTo(0,0);
+}
+async function doLogin(){
+ const m=$('lMob').value.replace(/\D/g,'').slice(-10),pw=$('lPw').value;
+ if(!mobOk(m))return lMsg('Enter a valid 10-digit mobile number');if(!pw)return lMsg('Enter password');
+ lMsg('Logging in…',1);
+ try{
+  const lg=await pubGet('/logins/'+m);
+  if(!lg)return lMsg('This mobile is not registered. Start a free trial or contact ENTRIX.');
+  const j=await idp('signInWithPassword',{email:lg.email,password:pw,returnSecureToken:true});
+  AUTH={mobile:m,shopId:lg.shopId,uid:j.localId};setTok(j);
+  await start(true);
+ }catch(e){AUTH=null;saveAuth();lMsg(e.message)}
+}
+async function doTrial(){
+ const shop=$('lShop').value.trim(),owner=$('lOwner').value.trim(),city=$('lCity').value.trim(),m=$('lMob').value.replace(/\D/g,'').slice(-10),pw=$('lPw').value;
+ if(!CFG.allowSignup)return lMsg('New sign-ups are closed. Contact ENTRIX.');
+ if(!shop)return lMsg('Enter shop name');if(!mobOk(m))return lMsg('Enter a valid 10-digit mobile number');if(pw.length<6)return lMsg('Password must be at least 6 characters');
+ lMsg('Creating your shop…',1);
+ try{
+  if(await pubGet('/logins/'+m))return lMsg('This mobile is already registered. Please login.');
+  const email=m+MAILDOM;let j;
+  try{j=await idp('signUp',{email,password:pw,returnSecureToken:true})}
+  catch(e){if(!/already registered/.test(e.message))throw e;j=await idp('signInWithPassword',{email,password:pw,returnSecureToken:true})}
+  const uid=j.localId;AUTH={mobile:m,shopId:uid,uid};setTok(j);
+  let has=false;try{has=!!await api('/licenses/'+uid)}catch(e){if(e.status!==403)throw e}
+  if(!has)await api('/licenses/'+uid+'?currentDocument.exists=false',{method:'PATCH',body:JSON.stringify({fields:encF({uids:[uid],shop,owner,phone:m,city,plan:'trial',blocked:false,expiry:new Date(Date.now()+CFG.trialDays*864e5),created:new Date(),history:[],note:''})})});
+  await api('/logins/'+m+'?currentDocument.exists=false',{method:'PATCH',body:JSON.stringify({fields:encF({email,shopId:uid,uid})})});
+  await start(true,{shop,phone:m});
+ }catch(e){AUTH=null;saveAuth();lMsg(e.message)}
+}
+async function start(fresh,init){
+ document.body.classList.remove('out');
+ KEY='kirana_'+AUTH.shopId;load();
+ try{L=JSON.parse(localStorage.getItem('kirana_lic_'+AUTH.shopId))}catch(e){L=null}
+ if(init&&S.settings.shop==='My Kirana Store'){S.settings.shop=init.shop;S.settings.phone=init.phone;S.settings.u=Date.now();persist()}
+ lastSent={};fullDone=false;
+ header();go('home');setCS();
+ lastSyncOk=false;
+ if(fresh){await syncNow(true);if(AUTH){autoStarter();offerOldData()}}else syncNow(true).then(()=>{if(AUTH)autoStarter()});
+}
+function offerOldData(){
+ let old=null;try{if(!localStorage.getItem('kirana_old_done'))old=JSON.parse(localStorage.getItem('kirana_shop_v1'))}catch(e){}
+ if(!old||!old.items||!old.items.length)return;
+ const done=()=>{try{localStorage.setItem('kirana_old_done','1')}catch(e){}};
+ openOv(`<h2>Data found on this phone</h2><p>This phone has ${old.items.length} items and ${(old.sales||[]).length} bills saved before login. Add them to this shop?</p>
+ <div class="row"><button class="btn lt" id="odNo">No</button><button class="btn gn" id="odYes">Yes, add</button></div>`);
+ $('odNo').onclick=()=>{done();closeOv()};
+ $('odYes').onclick=()=>{done();closeOv();mergeLocal(old);save();go('home');toast('Old data added')};
+}
+function logout(){ask('Logout from this phone? Your data is safe in the cloud.',()=>{AUTH=null;saveAuth();L=null;showLogin()},'Logout')}
+function sessionLost(msg){AUTH=null;saveAuth();L=null;showLogin();openOv(`<h2>Please login again</h2><p>${esc(msg)}</p><button class="btn" style="width:100%" onclick="closeOv()">OK</button>`)}
+function eraseLocal(){
+ ask('Remove this shop from THIS phone and logout? Cloud data and other phones are not touched. (Entries not yet synced will be lost.)',()=>{
+  try{localStorage.removeItem(KEY);localStorage.removeItem('kirana_lic_'+AUTH.shopId)}catch(e){}
+  AUTH=null;saveAuth();L=null;showLogin();
+ },'Remove');
+}
+function chPass(){
+ openOv(`<h2>Change password</h2>
+ <div class="row"><div><label>Current password</label><input id="cp0" type="password"></div></div>
+ <div class="row"><div><label>New password (min 6)</label><input id="cp1" type="password"></div></div>
+ <p class="mut">Other phones of this shop will have to login again with the new password.</p>
+ <div class="row"><button class="btn lt" onclick="closeOv()">Cancel</button><button class="btn gn" id="cpok">Save</button></div>`);
+ $('cpok').onclick=async()=>{
+  const a=$('cp0').value,b=$('cp1').value;if(b.length<6)return toast('Min 6 characters');
+  try{const lg=await pubGet('/logins/'+AUTH.mobile);
+   setTok(await idp('signInWithPassword',{email:lg.email,password:a,returnSecureToken:true}));
+   setTok(await idp('update',{idToken:AUTH.id,password:b,returnSecureToken:true}));
+   closeOv();toast('Password changed');
+  }catch(e){toast(e.message)}
+ };
+}
+
+/* --- sync --- */
+const canon=o=>JSON.stringify(o,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.keys(v).sort().reduce((a,x)=>(a[x]=v[x],a),{}):v);
+const mon=d=>(d||'0000-00').slice(0,7);
+const docPath=k=>'/shops/'+encodeURIComponent(AUTH.shopId)+(k==='M'?'':'/months/'+k.slice(2));
+function setCS(state,msg){
+ if(msg)cloudMsg=msg;
+ const e=$('cs');if(e)e.textContent=!AUTH?'':state==='busy'?'⏳':state==='err'?'⚠ Offline':'☁';
+ const d=$('csd');if(d)d.textContent=cloudMsg;
+}
+async function fsGet(k){const j=await api(docPath(k));try{return j?JSON.parse(j.fields.data.stringValue):null}catch(e){return null}}
+async function fsSet(k,obj){
+ const txt=JSON.stringify(obj);if(txt.length>950000)toast('Warning: '+k+' is close to the 1 MB cloud limit');
+ await api(docPath(k),{method:'PATCH',body:JSON.stringify({fields:{data:{stringValue:txt},u:{integerValue:String(Date.now())}}})});
+}
+async function fsList(){
+ const out={};let tok='';
+ do{const j=await api(docPath('M')+'/months?pageSize=300'+(tok?'&pageToken='+encodeURIComponent(tok):''));
+  (j&&j.documents||[]).forEach(d=>{try{out['m/'+d.name.split('/').pop()]=JSON.parse(d.fields.data.stringValue)}catch(e){}});
+  tok=j&&j.nextPageToken||'';
+ }while(tok);
+ return out;
+}
+async function fetchLic(){
+ let j;try{j=await api('/licenses/'+encodeURIComponent(AUTH.shopId))}catch(e){if(e.status===403)throw relog('Your login was changed by ENTRIX. Please login with the new password.');throw e}
+ if(!j)throw relog('Shop account not found. Contact ENTRIX.');
+ L=decF(j.fields||{});try{localStorage.setItem('kirana_lic_'+AUTH.shopId,JSON.stringify(L))}catch(e){}
+ if(!(L.uids||[]).includes(AUTH.uid))throw relog('Your login was changed by ENTRIX. Please login with the new password.');
+}
+function buildDocs(){
+ const del={};Object.keys(S.del).sort().forEach(k=>del[k]=S.del[k]);
+ const D={M:{settings:S.settings,items:S.items.map(({stock,...r})=>r),parties:S.parties,del}};
+ const add=(k,r)=>{const key='m/'+mon(r.date);(D[key]||(D[key]={sales:[],purchases:[],payments:[]}))[k].push(r)};
+ S.sales.forEach(r=>add('sales',r));S.purchases.forEach(r=>add('purchases',r));S.payments.forEach(r=>add('payments',r));
+ for(const k in lastSent)if(!D[k])D[k]={sales:[],purchases:[],payments:[]};
+ return D;
+}
+function mergeArr(a,b){
+ const m=new Map();(a||[]).forEach(x=>m.set(x.id,x));
+ (b||[]).forEach(x=>{const o=m.get(x.id);if(!o||(x.u||0)>(o.u||0))m.set(x.id,x)});
+ return [...m.values()].filter(x=>!S.del[x.id]);
+}
+function mergeIn(k,d){
+ if(!d)return;
+ if(k==='M'){
+  for(const id in d.del||{})S.del[id]=Math.max(S.del[id]||0,d.del[id]);
+  if(d.settings){const bn=Math.max(+S.settings.billNo||1,+d.settings.billNo||1);
+   if((d.settings.u||0)>(S.settings.u||0))S.settings={...S.settings,...d.settings};S.settings.billNo=bn}
+  S.items=mergeArr(S.items,d.items);S.parties=mergeArr(S.parties,d.parties);
+  ['sales','purchases','payments'].forEach(t=>S[t]=S[t].filter(x=>!S.del[x.id]));
+ }else ['sales','purchases','payments'].forEach(t=>S[t]=mergeArr(S[t],d[t]));
+}
+function schedulePush(){if(!AUTH)return;clearTimeout(pushT);setCS('busy');pushT=setTimeout(()=>syncNow(),1500)}
+async function syncNow(full){
+ if(!AUTH)return;
+ if(syncing){again=true;return}
+ syncing=true;setCS('busy');
+ const snap=()=>canon([S.items,S.parties,S.sales,S.purchases,S.payments,S.settings,L]);
+ const before=snap();
+ try{
+  await fetchLic();
+  const canPush=lic().ok;
+  let remote={};
+  if(full||!fullDone){remote=await fsList();remote.M=await fsGet('M');fullDone=true}
+  else for(const k of ['M','m/'+mon(today())])remote[k]=await fsGet(k);
+  Object.keys(remote).sort().forEach(k=>mergeIn(k,remote[k]));   // 'M' sorts first
+  sortAll();recalc();
+  let D=buildDocs(),n=0;
+  if(canPush)for(const k of Object.keys(D).sort()){
+   const known=k in remote?(remote[k]?canon(remote[k]):null):lastSent[k];
+   if(canon(D[k])===known){lastSent[k]=known;continue}
+   if(!(k in remote)){const fresh=await fsGet(k);if(fresh){mergeIn(k,fresh);sortAll();recalc();D=buildDocs()}}
+   await fsSet(k,D[k]);lastSent[k]=canon(D[k]);n++;
+  }
+  persist();
+  const t=new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+  lastSyncOk=true;
+  setCS('ok',(canPush?'Synced ':'Read-only (renew to save new entries) · checked ')+t+(n?' · uploaded '+n:''));
+  if(snap()!==before)refreshView();
+ }catch(e){
+  lastSyncOk=false;
+  if(e.relogin){syncing=false;again=false;return sessionLost(e.message)}
+  setCS('err','Not synced: '+e.message+' — will retry.');
+ }
+ syncing=false;
+ if(again){again=false;syncNow()}
+}
+function refreshView(){if(!AUTH)return;header();if(!$('ov').classList.contains('on')&&tab!=='sell'&&tab!=='buy')TABS[tab]()}
+
+/* ===== Update check: compares this copy with the live file on GitHub ===== */
+const vcmp=(a,b)=>{a=a.split('.').map(Number);b=b.split('.').map(Number);for(let i=0;i<3;i++){if((a[i]||0)!==(b[i]||0))return(a[i]||0)-(b[i]||0)}return 0};
+async function checkUpdate(manual){
+ if(!/^https?:/.test(location.protocol)){if(manual)toast('Open the app from the GitHub link to check for updates');return}
+ const base=location.href.split('#')[0].split('?')[0];
+ try{const t=await(await fetch(base+'?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/APP_VERSION='([\d.]+)'/);
+  if(m&&vcmp(m[1],APP_VERSION)>0){
+   let b=$('updbar');if(!b){b=document.createElement('div');b.id='updbar';document.body.prepend(b)}
+   b.style.cssText='background:#F2A900;color:#0A1F44;padding:10px 12px;font-weight:700;display:flex;gap:10px;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:9';
+   b.innerHTML=`<span>New version v${esc(m[1])} available (you have v${APP_VERSION})</span><button class="btn sm" onclick="location.replace('${base}?v='+Date.now())">Update now</button>`;
+  }else if(manual)toast('You have the latest version v'+APP_VERSION);
+ }catch(e){if(manual)toast('Could not check — no internet?')}
+}
+
+/* ===== Boot ===== */
+$('hlogo').src=LOGO;loadCfg();
+if(AUTH&&AUTH.shopId&&AUTH.refresh)start(false);else{AUTH=null;showLogin()}
+setInterval(()=>{if(AUTH&&!document.hidden)syncNow()},180000);
+document.addEventListener('visibilitychange',()=>{if(AUTH&&!document.hidden)syncNow()});
+window.addEventListener('online',()=>{if(AUTH)syncNow()});
+setTimeout(checkUpdate,4000);setInterval(()=>{if(!document.hidden)checkUpdate()},3600000);
+</script>
+</body>
+</html>
